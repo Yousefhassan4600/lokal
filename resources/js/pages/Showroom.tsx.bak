@@ -1,0 +1,119 @@
+import { Head } from '@inertiajs/react';
+import { useEffect, useState } from 'react';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import '../showroom/visit.css';
+
+type Product = { id: number; name: string; image: string | null; section: string };
+type Category = { id: number; name: string; image: string | null; products: Product[] };
+type Props = { store: { name: string; transparent_logo: string | null }; categories: Category[]; locale: string };
+
+function fixture(section: string) {
+    if (/shoe|footwear|sneaker|أحذية/i.test(section)) return 'shoes';
+    if (/trouser|pants|jeans|bottom|بنطلون/i.test(section)) return 'trousers';
+    return 'topwear';
+}
+
+function ProductRoom({ category, arabic }: { category?: Category; arabic: boolean }) {
+    const fixtures = [
+        ['shoes', arabic ? 'الأحذية' : 'Shoes'],
+        ['topwear', arabic ? 'الملابس العلوية' : 'Topwear'],
+        ['trousers', arabic ? 'البناطيل' : 'Trousers'],
+    ];
+    const [active, setActive] = useState<string>();
+    const products = category?.products.filter(product => fixture(product.section) === active) ?? [];
+    return <section className="product-room" aria-label={category?.name}>
+        <div className="fixture-labels">{fixtures.map(([kind, label]) =>
+            <button key={kind} aria-expanded={active === kind}
+                onClick={() => setActive(active === kind ? undefined : kind)}>{label}</button>
+        )}</div>
+        {active && <div className="stock-panel" dir={arabic ? 'rtl' : 'ltr'}>
+            <button onClick={() => setActive(undefined)} aria-label={arabic ? 'إغلاق' : 'Close'}>×</button>
+            {products.length ? products.map(product => <figure key={product.id}>
+                {product.image && <img src={product.image} alt=""/>}<figcaption>{product.name}</figcaption>
+            </figure>) : <p>{arabic ? 'لا توجد منتجات حالياً' : 'No products available'}</p>}
+        </div>}
+    </section>;
+}
+
+export default function Showroom({ store, categories, locale }: Props) {
+    const [phase, setPhase] = useState<'closed' | 'enter' | 'inside' | 'exit' | 'outside'>('closed');
+    const [selected, select] = useState<Category>();
+    const [approaching, approach] = useState<Category>();
+    const [hour] = useState(() => new Date().getHours());
+    const night = hour >= 18 || hour < 4;
+    const open = phase === 'enter' || phase === 'inside';
+    const arabic = locale === 'ar';
+    const lobby = categories.length > 1 && !selected;
+    useEffect(() => {
+        if (phase === 'closed') {
+            const timer = window.setTimeout(() => setPhase('enter'), 4000);
+            return () => window.clearTimeout(timer);
+        }
+        if (phase === 'enter' || phase === 'exit') {
+            const timer = window.setTimeout(() => {
+                if (phase === 'exit') {
+                    select(undefined);
+                    setPhase('outside');
+                } else {
+                    setPhase('inside');
+                }
+            }, 1500);
+            return () => window.clearTimeout(timer);
+        }
+    }, [phase]);
+    useEffect(() => {
+        if (!approaching) return;
+        const timer = window.setTimeout(() => {
+            select(approaching);
+            approach(undefined);
+        }, 1150);
+        return () => window.clearTimeout(timer);
+    }, [approaching]);
+
+    return <><Head title={store.name}/>
+    <main className={'storefront visit ' + (night ? 'night' : 'day') + (open ? ' is-open' : '')}
+        >
+        {(!lobby || approaching) && <div className={'room-stage' + (!open ? ' waiting' : '')}
+            inert={phase !== 'inside' || !!approaching}>
+            <ProductRoom category={approaching ?? selected ?? categories[0]} arabic={arabic}/>
+        </div>}
+        <div aria-hidden={phase === 'inside'} className={'camera camera-' + phase}>
+            <div className="street-photo" aria-label={store.name}>
+                <div className="threshold">
+                    <div className="steel-door">
+                        <div className="door-poster">{store.transparent_logo
+                            ? <img src={store.transparent_logo} alt={store.name}/>
+                            : <strong>{store.name}</strong>}</div>
+                    </div>
+                </div>
+            </div>
+ {night && <div className="rain" aria-hidden="true">{Array.from({length:65},(_,i)=><i key={i} style={{left:`${(i*37)%100}%`,animationDelay:`${-(i%13)*.17}s`,animationDuration:`${.65+(i%5)*.12}s`}}/>)}</div>}
+            {phase === 'outside' && <button className="reenter-shop" aria-label={arabic ? 'دخول المتجر' : 'Enter shop'} onClick={() => setPhase('enter')}/>}
+        </div>
+        {lobby ? <nav inert={phase !== 'inside' || !!approaching} className={'floor-map' + (!open ? ' at-door' : '') + (approaching ? ' descending' : '')} aria-label={arabic ? 'الأقسام' : 'Sections'}>
+            <div className="floor-layout">
+                {categories.map((category, index) => <button type="button" key={category.id}
+                    className={'floor-zone' + (approaching?.id === category.id ? ' approaching' : '')}
+                    disabled={!!approaching} onClick={event => {
+                        const zone = event.currentTarget.getBoundingClientRect();
+                        const map = event.currentTarget.closest('nav')!;
+                        const bounds = map.getBoundingClientRect();
+                        map.style.transformOrigin = (zone.left - bounds.left + zone.width / 2) + 'px ' +
+                            (zone.top - bounds.top + zone.height / 2) + 'px';
+                        approach(category);
+                    }}>
+                    <span aria-hidden="true" className="floor-art"
+                        style={{ backgroundPositionX: ((index % 3) * 50) + '%' }}/>
+                    <span className="zone-name" dir={arabic ? 'rtl' : 'ltr'}>
+                        {category.name}<ArrowUpRight aria-hidden="true" size={18}/>
+                    </span>
+                </button>)}
+            </div>
+        </nav> : phase === 'inside' && selected && <button className="return-sections" onClick={() => select(undefined)}>
+                <ArrowLeft size={16}/>{arabic ? 'الأقسام' : 'Sections'}
+            </button>}
+        {phase === 'inside' && !approaching && <button className="exit-shop" onClick={() => setPhase('exit')}>
+            {arabic ? 'العودة إلى الشارع' : 'Back outside'}
+        </button>}
+    </main></>;
+}

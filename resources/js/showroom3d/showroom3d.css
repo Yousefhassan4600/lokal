@@ -1,0 +1,128 @@
+.showroom3d { position: fixed; inset: 0; overflow: hidden; background: #07080a; color: #fff6e8; font-family: system-ui, sans-serif; }
+.s3d-canvas { position: absolute; inset: 0; touch-action: none; }
+.s3d-street { position: absolute; inset: 0; z-index: 1; overflow: hidden; cursor: pointer; will-change: transform, filter; }
+/* Shop photo; the doorway is cut out so the live 3D hall shows through it. */
+.s3d-facade {
+    --facade: url('/showroom/shop_morning.webp');
+    position: absolute; width: max(100vw, 179.1667dvh); aspect-ratio: 1376 / 768;
+    left: 50%; top: 50%; transform: translate(-50%, -50%);
+}
+.is-night .s3d-facade { --facade: url('/showroom/shop_night.webp'); }
+.s3d-facade::before {
+    content: ""; position: absolute; inset: 0; background: var(--facade) center / 100% 100%;
+    clip-path: polygon(0 0,0 100%,31.25% 100%,31.25% 28.125%,68.75% 28.125%,68.75% 80.20833%,31.25% 80.20833%,31.25% 100%,100% 100%,100% 0);
+}
+.s3d-doorway { position: absolute; left: 31.25%; top: 28.125%; width: 37.5%; height: 52.08333%; overflow: hidden; box-shadow: inset 0 8px 26px #160e0bcc; }
+.s3d-shutter {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    background-image: var(--facade); background-size: 266.66667% 192%; background-position: 50% 58.69565%;
+}
+.s3d-poster { width: min(70%, 65vw); text-align: center; color: #fff; font: 800 clamp(40px, 8vw, 130px) system-ui; }
+.s3d-poster img { display: block; width: 100%; max-height: 38dvh; object-fit: contain; }
+.s3d-rain { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.s3d-rain i { position: absolute; top: -20%; width: 1px; height: 65px; background: linear-gradient(transparent, #c5dce544); animation: s3d-rainfall linear infinite; }
+@keyframes s3d-rainfall { to { transform: translate(-100px, 125vh); } }
+.s3d-back {
+    position: absolute; top: 18px; inset-inline-start: 18px; z-index: 2; display: flex; align-items: center; gap: 8px;
+    padding: 9px 16px; border-radius: 999px; border: 1px solid #f3d7ac44; background: #1b130dc7; color: inherit;
+    font: 500 14px system-ui; backdrop-filter: blur(10px); cursor: pointer; animation: s3d-in .5s ease both;
+}
+[dir=rtl] .s3d-back svg { transform: scaleX(-1); }
+.s3d-hint {
+    position: absolute; left: 50%; bottom: clamp(18px, 4dvh, 40px); translate: -50% 0; z-index: 4; margin: 0;
+    padding: 9px 16px; border-radius: 999px; background: #120c08aa; backdrop-filter: blur(8px);
+    font: 500 13px system-ui; letter-spacing: .03em; white-space: nowrap; pointer-events: none;
+    animation: s3d-in .6s .3s ease both;
+}
+.s3d-hint.is-top { bottom: auto; top: 22px; }
+.s3d-panel {
+    position: absolute; inset-inline-start: clamp(14px, 4vw, 52px); bottom: clamp(14px, 5dvh, 46px); z-index: 3;
+    width: min(360px, calc(100vw - 28px)); padding: 20px 22px 16px; border-radius: 18px;
+    background: #1b130dc7; border: 1px solid #f3d7ac33; backdrop-filter: blur(14px); box-shadow: 0 20px 50px #0007;
+    animation: s3d-up .65s cubic-bezier(.2,.7,.25,1) .1s both;
+}
+.s3d-panel h2 { margin: 0 30px 6px 0; font: 600 clamp(19px, 1.9vw, 26px)/1.15 system-ui; letter-spacing: -.02em; }
+[dir=rtl] .s3d-panel h2 { margin: 0 0 6px 30px; }
+.s3d-price { margin: 0 0 14px; color: #ffdcaa; font: 500 16px system-ui; }
+.s3d-price small { font-size: 11px; letter-spacing: .08em; opacity: .8; }
+.s3d-price s { margin-inline-start: 10px; color: #fff6e877; font-size: 13px; }
+.s3d-swatches { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.s3d-swatches button { width: 24px; height: 24px; padding: 0; border-radius: 50%; border: 2px solid #ffffff30; box-shadow: inset 0 0 0 2px #1b130d; cursor: pointer; transition: transform .25s, border-color .25s; }
+.s3d-swatches button:hover { transform: scale(1.15); }
+.s3d-swatches button[aria-checked=true] { border-color: #fff6e8; transform: scale(1.12); }
+.s3d-count { margin: 0; font: 500 11px system-ui; letter-spacing: .16em; color: #fff6e899; }
+.s3d-close { position: absolute; top: 12px; inset-inline-end: 12px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid #ffffff30; background: #ffffff10; color: inherit; cursor: pointer; }
+.s3d-close:hover { background: #ffffff25; }
+.s3d-label { margin: 0 0 8px; font: 500 11px system-ui; letter-spacing: .14em; text-transform: uppercase; color: #fff6e899; }
+.s3d-label span { margin-inline-start: 6px; color: #fff6e8; letter-spacing: .04em; text-transform: none; font-size: 13px; }
+.s3d-sizes { margin-bottom: 14px; animation: s3d-up .35s ease both; }
+.s3d-sizes > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.s3d-sizes button {
+    min-width: 44px; height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid #ffffff38; background: #ffffff0d;
+    color: inherit; font: 600 13px system-ui; cursor: pointer; transition: background .2s, border-color .2s, transform .2s;
+}
+.s3d-sizes button:hover:not(:disabled) { background: #fff6e8; color: #1b130d; transform: translateY(-1px); }
+.s3d-sizes button:disabled { opacity: .35; text-decoration: line-through; cursor: not-allowed; }
+.s3d-sizes button.is-busy { background: #fff6e8; color: #1b130d; opacity: .7; }
+.s3d-add {
+    width: 100%; height: 46px; margin-bottom: 12px; border: 0; border-radius: 999px; background: #fff6e8; color: #1b130d;
+    font: 600 14px system-ui; letter-spacing: .04em; cursor: pointer; transition: transform .2s, opacity .2s;
+}
+.s3d-add:hover:not(:disabled) { transform: translateY(-1px); }
+.s3d-add:disabled { opacity: .45; cursor: default; }
+.s3d-notice { display: flex; align-items: center; gap: 6px; margin: -2px 0 10px; font: 500 13px system-ui; color: #ffb4a3; }
+.s3d-notice.is-ok { color: #b9e6b0; }
+.s3d-bag {
+    position: fixed; inset-inline-end: clamp(14px, 3vw, 40px); bottom: clamp(12px, 4dvh, 36px); z-index: 20; width: 64px;
+    filter: drop-shadow(0 10px 14px #0009); animation: s3d-pop .5s cubic-bezier(.3,1.6,.5,1) both; transition: transform .25s;
+}
+.s3d-bag:hover { transform: translateY(-3px) rotate(-3deg); }
+.s3d-bag img { display: block; width: 100%; height: auto; }
+.s3d-bag span {
+    position: absolute; top: 34%; left: 50%; translate: -50% 0; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 999px;
+    display: grid; place-items: center; background: #1b130d; color: #fff6e8; font: 700 13px system-ui;
+}
+@keyframes s3d-pop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } }
+@keyframes s3d-in { from { opacity: 0; } }
+@keyframes s3d-up { from { opacity: 0; transform: translateY(18px); } }
+/* Section tabs: portrait screens see one booth at a time. */
+.s3d-tabs {
+    position: absolute; left: 50%; bottom: calc(clamp(16px, 4dvh, 40px) + env(safe-area-inset-bottom)); translate: -50% 0; z-index: 4;
+    display: flex; gap: 4px; max-width: calc(100vw - 24px); padding: 5px; overflow-x: auto; scrollbar-width: none;
+    border-radius: 999px; background: #120c08b8; border: 1px solid #f3d7ac26; backdrop-filter: blur(10px); animation: s3d-in .6s .3s ease both;
+}
+.s3d-tabs::-webkit-scrollbar { display: none; }
+.s3d-tabs button {
+    flex: none; padding: 10px 18px; border: 0; border-radius: 999px; background: none; color: #fff6e8bb;
+    font: 600 13px system-ui; letter-spacing: .05em; cursor: pointer; transition: background .25s, color .25s;
+}
+.s3d-tabs button[aria-current] { background: #fff6e8; color: #1b130d; }
+.s3d-hint:has(+ .s3d-tabs) { bottom: calc(clamp(16px, 4dvh, 40px) + env(safe-area-inset-bottom) + 58px); }
+/* Notch / home-bar safe areas. */
+.s3d-back { top: calc(18px + env(safe-area-inset-top)); }
+.s3d-bag { bottom: calc(clamp(12px, 4dvh, 36px) + env(safe-area-inset-bottom)); }
+/* Upright screens: the shop photo is sized so the door fills most of the width, blurred photo around it. */
+.s3d-street { --facade-bg: url('/showroom/shop_morning.webp'); }
+.s3d-street.is-night { --facade-bg: url('/showroom/shop_night.webp'); }
+@media (max-aspect-ratio: 4/5) {
+    .s3d-street::before { content: ""; position: absolute; inset: -40px; background: var(--facade-bg) center / cover; filter: blur(22px) brightness(.5); }
+    .s3d-facade { width: 230vw; }
+}
+@media (max-width: 700px) {
+    .s3d-hint { max-width: calc(100vw - 32px); white-space: normal; text-align: center; font-size: 12px; }
+    .s3d-hint.is-top { top: calc(70px + env(safe-area-inset-top)); }
+    .s3d-back { top: calc(12px + env(safe-area-inset-top)); inset-inline-start: 12px; padding: 8px 14px; }
+    /* Product card becomes a bottom sheet; the bag moves to the top corner, out of its way. */
+    .s3d-panel {
+        inset-inline: 0; bottom: 0; width: auto; max-height: 64dvh; overflow-y: auto; overscroll-behavior: contain;
+        padding: 18px 18px calc(14px + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; border-bottom: 0;
+    }
+    .s3d-panel::before { content: ""; display: block; width: 38px; height: 4px; margin: -8px auto 12px; border-radius: 4px; background: #fff6e840; }
+    .s3d-swatches button { width: 30px; height: 30px; }
+    .s3d-sizes button { min-width: 48px; height: 42px; }
+    .s3d-add { height: 50px; }
+    .s3d-bag { top: calc(10px + env(safe-area-inset-top)); bottom: auto; inset-inline-end: 12px; width: 44px; }
+    .s3d-bag span { min-width: 22px; height: 22px; font-size: 12px; }
+    .s3d-tabs button { padding: 10px 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .s3d-back, .s3d-hint, .s3d-panel, .s3d-rain i, .s3d-bag, .s3d-sizes, .s3d-tabs { animation: none; } }

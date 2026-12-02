@@ -1,0 +1,107 @@
+.storefront.visit { height:100dvh; min-height:0; isolation:isolate; background:#211b17; }
+/* Soft lens vignette over every scene, like the reference film. */
+.storefront.visit::after {
+    content:""; position:absolute; inset:0; z-index:4; pointer-events:none;
+    background:radial-gradient(ellipse at 50% 50%, transparent 58%, #0b070566 100%);
+}
+/* Layers: room (0) < floor of zones (1) < street camera (2) < light flare (3) < vignette (4) < buttons (5).
+   All movement is driven from Showroom.tsx with the Web Animations API. */
+.room-stage { position:absolute; inset:0; z-index:0; will-change:transform,filter; }
+.floor-map { z-index:1; will-change:transform,opacity,filter; }
+.camera { position:absolute; inset:0; z-index:2; will-change:transform,opacity,filter; }
+.camera-inside { visibility:hidden; pointer-events:none; }
+/* Standing at the door: facade stays in view, clicks go through the opening to the sections. */
+.camera-door { pointer-events:none; }
+.layer-off { visibility:hidden; }
+.lens-flare {
+    position:absolute; inset:0; z-index:3; pointer-events:none; opacity:0; mix-blend-mode:screen;
+    background:radial-gradient(ellipse 60% 55% at 50% 55%, #ffe3b4d9, #ffb45f55 45%, transparent 75%);
+}
+.reenter-shop { position:absolute; inset:0; width:100%; height:100%; background:transparent; border:0; }
+.street-photo {
+    --facade:url('/showroom/shop_morning.webp');
+    position:absolute; width:max(100vw,179.1667dvh); aspect-ratio:1376 / 768;
+    left:50%; top:50%; transform:translate(-50%,-50%);
+}
+/* The opening reveals the live interior behind the facade throughout the walk-in. */
+.street-photo::before {
+    content:""; position:absolute; inset:0;
+    background:var(--facade) center / 100% 100%;
+    clip-path:polygon(0 0,0 100%,31.25% 100%,31.25% 28.125%,68.75% 28.125%,68.75% 80.20833%,31.25% 80.20833%,31.25% 100%,100% 100%,100% 0);
+}
+.night .street-photo { --facade:url('/showroom/shop_night.webp'); }
+.threshold {
+    position:absolute; left:31.25%; top:28.125%; width:37.5%; height:52.08333%; overflow:hidden;
+    background:transparent;
+    box-shadow:inset 0 8px 26px #160e0bcc;
+}
+.steel-door {
+    position:absolute; inset:0; display:grid; place-items:center;
+    background-image:var(--facade); background-size:266.66667% 192%;
+    background-position:50% 58.69565%;
+    will-change:transform;
+}
+.door-poster { width:min(70%,65vw); text-align:center; color:white; font:bold clamp(40px,8vw,130px) system-ui; }
+.door-poster img { display:block; width:100%; max-height:38dvh; object-fit:contain; }
+.floor-map[inert] .zone-name { opacity:0; }
+.return-sections {
+    background:#251f19eb; color:#fff5e8; padding:9px 18px;
+    border:1px solid #dbc39b77; font:500 clamp(14px,1.3vw,20px) system-ui; border-radius:2px;
+}
+.return-sections { position:absolute; left:18px; top:18px; z-index:5; display:flex; gap:8px; align-items:center; }
+.floor-map {
+    position:absolute; inset:0; overflow:hidden;
+    /* Behind the floor picture (seen around it while standing at the door): the same shop, dimmed. */
+    background:linear-gradient(#120c08d9,#120c08d9), url('/showroom/categories-floor.webp') center / cover #1d1814;
+}
+/* One continuous store-front photo; zones are positioned in % of it, so they stay aligned at any size. */
+.floor-scene {
+    position:absolute; left:50%; top:50%; translate:-50% -50%;
+    width:max(100vw,133.33dvh); aspect-ratio:1448 / 1086;
+    background:url('/showroom/categories-floor.webp') center / 100% 100%;
+}
+.floor-zone {
+    position:absolute; display:grid; place-items:start center; padding:0;
+    background:transparent; border:0; border-radius:2.4vmax; color:#fff8e9; cursor:pointer;
+    transition:box-shadow .45s ease;
+}
+.floor-zone::before {
+    content:""; position:absolute; inset:0; border-radius:inherit; opacity:0; transition:opacity .45s ease;
+    background:radial-gradient(ellipse at 50% 72%, color-mix(in srgb,var(--glow) 32%,transparent), transparent 72%);
+}
+.floor-zone:is(:focus-visible,.approaching) { outline:0; box-shadow:0 0 0 2px color-mix(in srgb,var(--glow) 75%,transparent), 0 0 42px color-mix(in srgb,var(--glow) 45%,transparent); }
+.floor-zone:is(:focus-visible,.approaching)::before { opacity:1; }
+@media(hover:hover) {
+    .floor-zone:hover { box-shadow:0 0 0 2px color-mix(in srgb,var(--glow) 75%,transparent), 0 0 42px color-mix(in srgb,var(--glow) 45%,transparent); }
+    .floor-zone:hover::before { opacity:1; }
+}
+/* Section name floats above its zone: large, frosted glass tinted with the zone's own glow. */
+.zone-name {
+    --tint:var(--glow,#f0d6ae);
+    position:relative; translate:0 calc(-100% - clamp(16px,2.2vw,30px));
+    display:inline-flex; align-items:center; justify-content:center; gap:.55em;
+    max-width:100%; padding:.42em 1.05em .42em 1.25em;
+    color:#fffaf2; font:600 clamp(18px,2.1vw,36px)/1.2 system-ui; letter-spacing:.06em; text-transform:uppercase;
+    text-shadow:0 2px 14px #0008, 0 0 22px color-mix(in srgb,var(--tint) 55%,transparent);
+    background:linear-gradient(135deg, color-mix(in srgb,var(--tint) 40%,transparent), #ffffff1a);
+    border:1px solid color-mix(in srgb,var(--tint) 55%,#ffffff22); border-radius:999px;
+    backdrop-filter:blur(10px) saturate(1.3); -webkit-backdrop-filter:blur(10px) saturate(1.3);
+    box-shadow:0 12px 34px #0004, inset 0 1px 0 #ffffff40, 0 0 40px color-mix(in srgb,var(--tint) 50%,transparent);
+    overflow-wrap:anywhere; white-space:nowrap;
+    transition:opacity .28s ease;
+}
+.floor-extra {
+    position:absolute; left:0; right:0; bottom:clamp(14px,3dvh,32px); z-index:1;
+    display:flex; flex-wrap:wrap; justify-content:center; gap:10px; padding:0 16px;
+}
+.floor-zone.extra { position:relative; --glow:#f0d6ae; border-radius:30px; }
+.floor-zone.extra .zone-name { translate:none; font-size:clamp(14px,1.3vw,20px); }
+@media(max-aspect-ratio:1/1) {
+    .floor-map { overflow-x:auto; overflow-y:hidden; }
+    .floor-scene { position:relative; left:0; top:0; translate:none; width:133.33dvh; height:100dvh; aspect-ratio:auto; }
+    .floor-extra { position:fixed; }
+}
+@media(prefers-reduced-motion:reduce) {
+    .floor-map { animation:none; }
+    .steel-door,.floor-zone,.floor-zone::before { transition:none; }
+}

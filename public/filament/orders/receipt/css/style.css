@@ -1,0 +1,483 @@
+/* [Master Stylesheet] */
+/* ----------------------------------------------------------
+    :: Template 
+    :: Author: Turbo
+    :: Author URL: 
+    :: Version: 1.0
+    :: Created: 03 2021
+    :: Last Updated: 03 2021
+    ---------------------------------------------------------- */
+/* -------------------------------------------------
+    ============ PLACE YOUR CUSTOM CSS HERE ============
+    ------------------------------------------------- */
+/*start my style */
+@font-face {
+  font-family: "Riyal Symbol";
+  src: url("../../../../website/fonts/Riyal-Symbol.ttf") format("truetype");
+  unicode-range: U+0024;
+}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Cairo", sans-serif;
+}
+
+/* Responsive */
+/* Extra small devices (phones, 600px and down) */
+/* galaxy S5 */
+/* iphone x, 6/7/8 */
+/* iphone 6/7/8 plus */
+/* ipad */
+/* ipad pro  */
+/* 17 inch */
+.bill {
+  padding: 60px 0;
+  color: #000;
+  overflow: hidden;
+}
+.bill img {
+  width: 150px;
+}
+.bill h5 {
+  font-size: 22px;
+  margin-top: 10px;
+}
+.bill .table {
+  margin-bottom: 40px !important;
+}
+.bill .table > caption + thead > tr:first-child > td {
+  border-top: 0;
+  font-weight: 600;
+  color: #000;
+  font-size: 22px;
+}
+.bill .table > caption + thead > tr:first-child > th {
+  border-top: 0;
+  font-weight: 600;
+  color: #000;
+  font-size: 22px;
+}
+.bill .table > colgroup + thead > tr:first-child > td {
+  border-top: 0;
+  font-weight: 600;
+  color: #000;
+  font-size: 22px;
+}
+.bill .table > colgroup + thead > tr:first-child > th {
+  border-top: 0;
+  font-weight: 600;
+  color: #000;
+  font-size: 22px;
+}
+.bill .table > thead:first-child > tr:first-child > td {
+  border-top: 0;
+  font-weight: 600;
+  color: #000;
+  font-size: 22px;
+}
+.bill .table > thead:first-child > tr:first-child > th {
+  border-top: 0;
+  font-weight: 600;
+  color: #000;
+  font-size: 22px;
+}
+.bill .table > thead > tr > td {
+  padding: 12px 8px;
+  line-height: 1.42857143;
+  vertical-align: top;
+  border-top: 1px solid #ddd;
+  font-size: 18px;
+}
+.bill .table > thead > tr > th {
+  padding: 12px 8px;
+  line-height: 1.42857143;
+  vertical-align: top;
+  border-top: 1px solid #ddd;
+  font-size: 18px;
+}
+.bill .table > tbody > tr > td {
+  padding: 12px 8px;
+  line-height: 1.42857143;
+  vertical-align: top;
+  border-top: 1px solid #ddd;
+  font-size: 18px;
+}
+.bill .table > tbody > tr > th {
+  padding: 12px 8px;
+  line-height: 1.42857143;
+  vertical-align: top;
+  border-top: 1px solid #ddd;
+  font-size: 18px;
+}
+.bill .table > tfoot > tr > td {
+  padding: 12px 8px;
+  line-height: 1.42857143;
+  vertical-align: top;
+  border-top: 1px solid #ddd;
+  font-size: 18px;
+}
+.bill .table > tfoot > tr > th {
+  padding: 12px 8px;
+  line-height: 1.42857143;
+  vertical-align: top;
+  border-top: 1px solid #ddd;
+  font-size: 18px;
+}
+.bill ul {
+  margin-top: 30px;
+}
+.bill ul li {
+  margin-top: 7px;
+  font-size: 20px;
+}
+.bill th > img {
+  width: 150px;
+}
+.bill .qr-num {
+  margin-right: 110px;
+  display: block;
+}
+.bill ul.details li {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.bill-list {
+  padding: 40px;
+  border: 3px solid #eee;
+  margin-bottom: 40px;
+}
+
+.bill-header {
+  text-align: left;
+  font-weight: 600;
+  font-size: 64px;
+}
+
+.bill-bold {
+  font-weight: 600;
+}
+
+img.qr-code {
+  width: 250px;
+  margin-top: 15px;
+}
+
+.bill-left {
+  text-align: left;
+}
+.bill-left h4 {
+  margin-top: 20px;
+}
+
+img.qr-square {
+  float: left;
+}
+
+.bill button.print {
+  margin-bottom: 10px;
+  padding: 10px 40px;
+  background-color: #f38b22;
+  color: #fff;
+  border: none;
+  outline: none;
+}
+
+.spec h3 {
+  font-size: 20px;
+}
+
+@media print {
+  .bill {
+    size: a4;
+    margin: 0;
+    padding: 20px;
+  }
+  h4 {
+    font-size: 10px;
+  }
+  h3 {
+    font-size: 10px !important;
+    margin-top: 5px;
+    margin-bottom: 5px;
+  }
+  .bill-left h4 {
+    margin-top: 5px;
+    margin-bottom: 5px;
+  }
+  h3.bill-bold {
+    font-size: 10px !important;
+  }
+  .bill button.print {
+    display: none;
+  }
+  .bill-left h4 {
+    font-size: 12px;
+  }
+  .bill .table > thead:first-child > tr:first-child > th {
+    font-size: 12px;
+  }
+  .bill-list {
+    padding: 15px;
+    border: 3px solid #eee;
+    margin-bottom: 10px;
+  }
+  .bill .table > tbody > tr > td {
+    font-size: 12px;
+  }
+  .bill ul li {
+    margin-top: 7px;
+    font-size: 10px;
+  }
+  .bill-header {
+    text-align: left;
+    font-weight: 600;
+    font-size: 30px;
+  }
+  .bill img.logo {
+    width: 100px;
+  }
+  img.qr-code {
+    width: 150px;
+    margin-top: 10px;
+  }
+  .qr-num {
+    margin-right: 50px !important;
+  }
+  .bill .table > tbody > tr > td {
+    padding: 3px 3px;
+  }
+  .bill .table > tbody > tr > th {
+    padding: 3px;
+  }
+  .bill ul {
+    margin-top: 10px;
+  }
+  img.qr-square {
+    width: 85px;
+  }
+  .bill th span {
+    font-size: 12px;
+  }
+}
+.bill h3 {
+  font-size: 20px;
+}
+.bill hr {
+  border-top: 2px solid #ccc;
+}
+.bill .qr-code-new {
+  width: 140px !important;
+  float: none !important;
+  margin-bottom: 10px;
+}
+.bill .logo {
+  margin-bottom: 30px;
+  position: relative;
+  display: block;
+  width: 100%;
+}
+.bill h3.special {
+  font-size: 28px;
+  font-weight: 600;
+  color: #D44C10 !important;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+.bill .new-table {
+  margin-top: 20px;
+  border: 1px solid #ccc;
+}
+.bill .new-table thead {
+  background: #000 !important;
+}
+.bill .new-table thead:first-child > tr:first-child > th {
+  color: #fff !important;
+  font-size: 18px;
+}
+.bill .special-margin {
+  margin-top: 30px;
+}
+.bill .new-div h3 {
+  font-size: 19px;
+}
+.bill .new-div h3.special {
+  font-size: 28px;
+  margin-top: 20px !important;
+  margin-bottom: 20px;
+}
+.bill button.print {
+  background-color: #D44C10 !important;
+}
+.bill .new-total h4.special {
+  margin-top: 0px;
+  font-size: 28px;
+  font-weight: 600;
+  color: #D44C10 !important;
+  margin-bottom: 20px;
+}
+.bill .new-total h3 {
+  font-size: 20px;
+  margin-top: 12px !important;
+  margin-bottom: 12px;
+}
+.bill h3.new-special {
+  margin-top: 30px;
+  font-size: 28px;
+  font-weight: 600;
+  color: #D44C10 !important;
+  margin-bottom: 20px;
+}
+.bill .bottom-footer {
+  padding: 5px 0;
+  background: #D44C10 !important;
+  margin-top: 100px;
+}
+.bill .bottom-footer h5 {
+  color: #fff !important;
+}
+.bill .table-striped > tbody > tr:nth-of-type(odd) td {
+  background-color: #f2f2f2 !important;
+}
+.bill h4.spec-h4 {
+  font-size: 28px;
+  margin-top: 0;
+}
+.bill .export .row h3 {
+  font-size: 18px;
+  line-height: 1.4;
+}
+.bill .quantity-h {
+  margin-bottom: 30px;
+}
+.bill .new-table {
+  margin-top: 20px;
+  margin-bottom: 0 !important;
+}
+.bill .new-total .col-xs-8 label {
+  margin-left: 10px;
+  font-size: 12px;
+  color: #f00 !important;
+}
+
+@media print {
+  .bill .logo {
+    width: 100% !important;
+    margin-bottom: 5px !important;
+  }
+  .new-total .col-xs-8 label {
+    margin-left: 3px !important;
+    font-size: 8px !important;
+    color: #f00 !important;
+  }
+  .bill .qr-code-new {
+    width: 100px !important;
+    float: none !important;
+    margin-bottom: 0px;
+  }
+  .qr-num {
+    display: block;
+    margin-right: 20px !important;
+    clear: both;
+    margin-top: 5px;
+  }
+  .bill h4 {
+    font-size: 13px;
+  }
+  .bill .num {
+    margin-right: -15px;
+  }
+  .bill .export h3 {
+    font-size: 12px !important;
+  }
+  .bill .new-div h3 {
+    font-size: 12px !important;
+  }
+  .bill h3.special {
+    font-size: 15px !important;
+    margin-bottom: 10px !important;
+    margin-top: 3px;
+  }
+  .bill .new-total h4.special {
+    font-size: 15px !important;
+    margin-bottom: 5px;
+    margin-top: 3px !important;
+  }
+  .bill .new-total h3 {
+    margin-top: 1px;
+    margin-bottom: 1px;
+    font-size: 10px !important;
+  }
+  .bill .new-div h3.special {
+    margin-top: 0px;
+  }
+  .bill .new-table {
+    margin-top: 0px !important;
+    margin-bottom: 0;
+    border: 1px solid #ccc;
+  }
+  .bill .new-table thead {
+    background: #000 !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+  .bill .new-table thead:first-child > tr:first-child > th {
+    background: #000 !important;
+    -webkit-print-color-adjust: exact !important;
+    color: #fff !important;
+    font-size: 13px;
+  }
+  .bill h3.new-special {
+    margin-top: 0px !important;
+  }
+  .bill .bottom-footer {
+    margin-top: 50px !important;
+    padding: 7px 0;
+  }
+  .bill .bottom-footer h5 {
+    margin: 0;
+    font-size: 12px;
+  }
+  .bill h4.num {
+    margin-top: -20px !important;
+  }
+  .bill .table > tbody > tr > th {
+    font-size: 13px;
+  }
+  .bill .table-striped > tbody > tr:nth-of-type(odd) td {
+    background-color: #f2f2f2 !important;
+  }
+  .bill h3.new-special {
+    font-size: 15px !important;
+  }
+  .bill .order-info h4 {
+    margin-top: 4px !important;
+    margin-bottom: 4px !important;
+  }
+  .bill .special-margin {
+    margin-top: 15px !important;
+  }
+  .bill hr {
+    margin-top: 15px !important;
+    margin-bottom: 15px !important;
+  }
+  .bill .table {
+    margin-bottom: 5px !important;
+    margin-top: 7px !important;
+  }
+  .bill .quantity-h {
+    margin-bottom: 0px !important;
+  }
+  .export .row h3 {
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+  }
+}
+* {
+  -webkit-print-color-adjust: exact !important;
+}
+
+.riyal-symbol {
+  font-family: "Riyal Symbol", sans-serif !important;
+}/*# sourceMappingURL=style.css.map */

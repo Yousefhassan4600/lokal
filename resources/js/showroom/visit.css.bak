@@ -1,0 +1,134 @@
+.storefront.visit { height:100dvh; min-height:0; isolation:isolate; background:#211b17; }
+.camera {
+    position:absolute; inset:0; z-index:2; transform-origin:50.5% 50%;
+    transform:scale(1);
+    transition:transform 1.12s cubic-bezier(.42,0,.23,1);
+}
+.camera-enter,.camera-inside { transform:scale(2.85); }
+.camera-enter { transition-delay:.15s; }
+.camera-inside { visibility:hidden; pointer-events:none; }
+.camera-exit { transition-timing-function:cubic-bezier(.77,0,.58,1); }
+.camera .rain { transition:opacity .45s; }
+.camera-enter .rain,.camera-inside .rain { opacity:0; }
+.reenter-shop { position:absolute; inset:0; width:100%; height:100%; background:transparent; border:0; }
+.exit-shop {
+    position:absolute; top:18px; right:18px; z-index:1; padding:9px 16px;
+    background:#251f19eb; border:1px solid #dbc39b77; border-radius:2px; color:#fff5e8;
+}
+.room-stage[inert] .stock-panel { visibility:hidden; }
+.street-photo {
+    --facade:url('/showroom/shop_morning.jpeg');
+    position:absolute; width:max(100vw,179.1667dvh); aspect-ratio:1376 / 768;
+    left:50%; top:50%; transform:translate(-50%,-50%);
+}
+/* The opening reveals the live room behind the facade throughout the walk-in. */
+.street-photo::before {
+    content:""; position:absolute; inset:0;
+    background:var(--facade) center / 100% 100%;
+    clip-path:polygon(0 0,0 100%,31.25% 100%,31.25% 28.125%,68.75% 28.125%,68.75% 80.20833%,31.25% 80.20833%,31.25% 100%,100% 100%,100% 0);
+}
+.night .street-photo { --facade:url('/showroom/shop_night.jpeg'); }
+.threshold {
+    position:absolute; left:31.25%; top:28.125%; width:37.5%; height:52.08333%; overflow:hidden;
+    background:transparent;
+    box-shadow:inset 0 8px 26px #160e0bcc;
+}
+.steel-door {
+    position:absolute; inset:0; display:grid; place-items:center;
+    background-image:var(--facade); background-size:266.66667% 192%;
+    background-position:50% 58.69565%;
+    transition:transform .92s cubic-bezier(.42,0,.38,1);
+}
+.camera-exit .steel-door { transition-delay:.54s; }
+.is-open .steel-door { transform:translateY(-100%); }
+.door-poster { width:min(70%,65vw); text-align:center; color:white; font:bold clamp(40px,8vw,130px) system-ui; }
+.door-poster img { display:block; width:100%; max-height:38dvh; object-fit:contain; }
+.room-stage { position:absolute; inset:0; }
+.room-stage[inert] .fixture-labels button,.floor-map[inert] .zone-name { opacity:0; }
+.fixture-labels button,.zone-name { transition:opacity .28s ease; }
+.product-room { position:absolute; inset:0; background:#725136 url('/showroom/boutique.jpg') center / 100% 100%; animation:arrive .5s ease-out both; }
+@keyframes arrive { from { filter:brightness(.75); } }
+.fixture-labels { display:flex; align-items:center; justify-content:safe center; gap:2vw; padding:0 4%; }
+.fixture-labels button,.return-sections {
+    position:relative; background:#251f19eb; color:#fff5e8; padding:9px 18px;
+    border:1px solid #dbc39b77; font:500 clamp(14px,1.3vw,20px) system-ui; border-radius:2px;
+}
+.fixture-labels { position:absolute; inset:60% 0 auto; justify-content:space-around; }
+.stock-panel { position:absolute; inset:auto 0 0; min-height:130px; max-height:35%; display:flex; gap:20px; align-items:center; overflow:auto; padding:16px 5%; background:#211b16f5; color:#fff4e1; }
+.stock-panel button { align-self:flex-start; font-size:24px; }
+.stock-panel figure { margin:0; min-width:90px; font-size:13px; text-align:center; }
+.stock-panel img { margin:auto; height:85px; object-fit:contain; }
+.return-sections { position:absolute; left:18px; top:18px; display:flex; gap:8px; align-items:center; }
+@media(max-aspect-ratio: 4/5) {
+    .product-room { background-size:auto 100%; }
+    .product-room { overflow-x:auto; background:none; }
+    .fixture-labels { position:relative; inset:auto; min-width:140dvh; height:100%; align-items:flex-end; padding-bottom:22dvh; background:url('/showroom/boutique.jpg') center / cover; }
+    .stock-panel { position:fixed; }
+}
+@media(prefers-reduced-motion:reduce) {
+    .camera,.camera .rain { transition:none; }
+    .product-room { animation:none; }
+}
+.floor-map {
+    position:absolute; inset:0; overflow:auto; background:#211b15;
+    animation:arrive .55s ease-out both;
+}
+.floor-layout {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(26%,1fr));
+    grid-auto-rows:minmax(60dvh,1fr); min-height:100%;
+}
+.floor-zone {
+    position:relative; isolation:isolate; overflow:hidden; display:grid; place-items:end center;
+    padding:0 12px clamp(32px,10dvh,110px); background:#47372a; border:0; border-radius:0;
+    color:#fff8e9; cursor:pointer;
+}
+.floor-art {
+    position:absolute; inset:0; z-index:-1;
+    background-image:url('/showroom/category-floor.jpg'); background-size:300% 100%;
+    transition:transform .65s cubic-bezier(.2,.7,.3,1), filter .65s;
+}
+.zone-name {
+    display:inline-flex; align-items:center; justify-content:center; gap:14px;
+    max-width:100%; padding:9px 20px; background:#211a14eb; color:#fff9ed;
+    border:1px solid #f0d6ae88; border-radius:30px; font:500 clamp(15px,1.4vw,23px)/1.5 system-ui;
+    box-shadow:0 5px 18px #180e0c55; overflow-wrap:anywhere;
+}
+.floor-zone:focus-visible { outline:3px solid #fff0ce; outline-offset:-5px; z-index:1; }
+@media(hover:hover) { .floor-zone:hover .floor-art { transform:scale(1.065); } }
+.floor-zone:focus-visible .floor-art { transform:scale(1.065); }
+.floor-zone.approaching .floor-art { transform:scale(1.38); }
+.floor-layout:has(.approaching) .floor-zone:not(.approaching) .floor-art { filter:brightness(.55); }
+@media(max-width:650px) and (orientation:portrait) {
+    .floor-layout { grid-template-columns:1fr; grid-auto-rows:minmax(32dvh,1fr); }
+    .floor-zone { padding:16px; place-items:center; }
+    .floor-art { background-size:300% auto; background-position-y:48%; }
+}
+@media(prefers-reduced-motion:reduce) {
+    .floor-map { animation:none; }
+    .steel-door,.floor-art { transition:none; }
+    .floor-zone:is(:hover,:focus-visible,.approaching) .floor-art { transform:none; }
+}
+
+@media(prefers-reduced-motion:no-preference) {
+    .floor-map {
+        transform:perspective(1400px) scale(1) rotateX(0);
+        transition:transform 1.5s cubic-bezier(.23,.68,.26,1);
+        animation:none;
+    }
+    .floor-map.at-door { transform:perspective(1400px) scale(1.45) rotateX(15deg); }
+    .floor-map.descending { animation:descend-to-section 1.15s both; }
+    .room-stage { transition:transform 1.5s cubic-bezier(.22,.61,.36,1); }
+    .room-stage.waiting { transform:scale(1.18); }
+    .room-stage:has(+ .camera + .descending) .product-room {
+        animation:settle-in-room 1.15s cubic-bezier(.22,.61,.36,1) both;
+    }
+}
+@keyframes descend-to-section {
+    0% { transform:scale(1); opacity:1; }
+    35% { opacity:1; }
+    100% { transform:scale(2.1); opacity:0; }
+}
+@keyframes settle-in-room {
+    from { transform:scale(1.18); }
+    to { transform:scale(1); }
+}

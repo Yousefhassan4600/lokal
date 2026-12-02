@@ -1,0 +1,927 @@
+[
+  {
+    "category": "men-top-wear",
+    "code": "MEN-TOP-01",
+    "name": {
+      "en": "Cotton Crew-Neck T-Shirt",
+      "ar": "تيشيرت قطني برقبة دائرية"
+    },
+    "description": {
+      "en": "Soft 100% cotton jersey with a regular fit and reinforced neckline. Available in selected sizes and colors. Price includes tax.",
+      "ar": "قطن ناعم بنسبة ١٠٠٪ بقصة عادية ورقبة مقواة. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 349,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "XXXL"
+    ],
+    "colors": [
+      "black",
+      "white",
+      "navy"
+    ],
+    "model": "products/models/white_crew_neck_tshirt.glb"
+  },
+  {
+    "category": "men-top-wear",
+    "code": "MEN-TOP-02",
+    "name": {
+      "en": "Oxford Button-Down Shirt",
+      "ar": "قميص أوكسفورد بأزرار"
+    },
+    "description": {
+      "en": "Breathable woven cotton with a button-down collar for smart everyday outfits. Available in selected sizes and colors. Price includes tax.",
+      "ar": "قماش قطني مسامي بياقة بأزرار لإطلالة يومية أنيقة. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 799,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "XXXL"
+    ],
+    "colors": [
+      "blue",
+      "beige",
+      "white"
+    ]
+  },
+  {
+    "category": "men-top-wear",
+    "code": "MEN-TOP-03",
+    "name": {
+      "en": "Zip-Up Fleece Hoodie",
+      "ar": "هودي فليس بسحاب"
+    },
+    "description": {
+      "en": "Warm brushed fleece with a full zip, adjustable hood and front pockets. Available in selected sizes and colors. Price includes tax.",
+      "ar": "فليس دافئ مبطن بسحاب كامل وغطاء رأس قابل للتعديل وجيوب أمامية. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 1199,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "XXXL"
+    ],
+    "colors": [
+      "grey",
+      "olive",
+      "navy"
+    ]
+  },
+  {
+    "category": "men-top-wear",
+    "code": "MEN-TOP-04",
+    "name": {
+      "en": "Classic Cotton Polo",
+      "ar": "بولو قطني كلاسيكي"
+    },
+    "description": {
+      "en": "Cotton pique fabric with a two-button placket and comfortable regular fit. Available in selected sizes and colors. Price includes tax.",
+      "ar": "قطن بيكيه بفتحة زرين وقصة عادية مريحة. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 599,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "XXXL"
+    ],
+    "colors": [
+      "black",
+      "pink",
+      "beige"
+    ]
+  },
+  {
+    "category": "men-pants",
+    "code": "MEN-PANTS-01",
+    "name": {
+      "en": "Straight-Leg Denim Jeans",
+      "ar": "جينز بقصة مستقيمة"
+    },
+    "description": {
+      "en": "Durable cotton denim with a little stretch, five pockets and a straight leg. Available in selected sizes and colors. Price includes tax.",
+      "ar": "دنيم قطني متين بمرونة خفيفة وخمسة جيوب وقصة مستقيمة. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 999,
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36",
+      "38",
+      "40"
+    ],
+    "colors": [
+      "black",
+      "white",
+      "navy"
+    ]
+  },
+  {
+    "category": "men-pants",
+    "code": "MEN-PANTS-02",
+    "name": {
+      "en": "Slim-Fit Cotton Chinos",
+      "ar": "تشينو قطني بقصة ضيقة"
+    },
+    "description": {
+      "en": "Smooth cotton twill with side pockets and a tailored slim silhouette. Available in selected sizes and colors. Price includes tax.",
+      "ar": "تويل قطني ناعم بجيوب جانبية وقصة ضيقة أنيقة. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 899,
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36",
+      "38",
+      "40"
+    ],
+    "colors": [
+      "blue",
+      "beige",
+      "white"
+    ]
+  },
+  {
+    "category": "men-pants",
+    "code": "MEN-PANTS-03",
+    "name": {
+      "en": "Everyday Fleece Joggers",
+      "ar": "جوجر فليس يومي"
+    },
+    "description": {
+      "en": "Soft fleece joggers with an elastic waistband, drawcord and ribbed cuffs. Available in selected sizes and colors. Price includes tax.",
+      "ar": "جوجر فليس ناعم بخصر مطاطي ورباط وأساور عند الكاحل. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 749,
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36",
+      "38",
+      "40"
+    ],
+    "colors": [
+      "grey",
+      "olive",
+      "navy"
+    ]
+  },
+  {
+    "category": "men-pants",
+    "code": "MEN-PANTS-04",
+    "name": {
+      "en": "Utility Cargo Trousers",
+      "ar": "بنطلون كارجو عملي"
+    },
+    "description": {
+      "en": "Hard-wearing cotton trousers with roomy cargo pockets and a relaxed fit. Available in selected sizes and colors. Price includes tax.",
+      "ar": "بنطلون قطني متين بجيوب كارجو واسعة وقصة مريحة. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 1099,
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36",
+      "38",
+      "40"
+    ],
+    "colors": [
+      "black",
+      "pink",
+      "beige"
+    ]
+  },
+  {
+    "category": "men-shoes",
+    "code": "MEN-SHOES-01",
+    "name": {
+      "en": "Everyday Leather Sneakers",
+      "ar": "سنيكرز جلد يومي"
+    },
+    "description": {
+      "en": "Leather upper, cushioned insole and flexible rubber outsole for daily wear. Available in selected sizes and colors. Price includes tax.",
+      "ar": "جزء علوي من الجلد ونعل داخلي مبطن ونعل مطاطي مرن للاستخدام اليومي. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 1599,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44",
+      "45"
+    ],
+    "colors": [
+      "black",
+      "white",
+      "navy"
+    ]
+  },
+  {
+    "category": "men-shoes",
+    "code": "MEN-SHOES-02",
+    "name": {
+      "en": "Suede Slip-On Loafers",
+      "ar": "لوفر شمواه سهل الارتداء"
+    },
+    "description": {
+      "en": "Soft suede loafers with a padded footbed and low-profile rubber sole. Available in selected sizes and colors. Price includes tax.",
+      "ar": "لوفر شمواه ناعم بفرشة قدم مبطنة ونعل مطاطي منخفض. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 1899,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44",
+      "45"
+    ],
+    "colors": [
+      "blue",
+      "beige",
+      "white"
+    ]
+  },
+  {
+    "category": "men-shoes",
+    "code": "MEN-SHOES-03",
+    "name": {
+      "en": "Breathable Mesh Running Shoes",
+      "ar": "حذاء جري شبكي مسامي"
+    },
+    "description": {
+      "en": "Lightweight mesh trainers with cushioned midsoles for walks and light exercise. Available in selected sizes and colors. Price includes tax.",
+      "ar": "حذاء شبكي خفيف بنعل أوسط مبطن للمشي والتمارين الخفيفة. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 1399,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44",
+      "45"
+    ],
+    "colors": [
+      "grey",
+      "olive",
+      "navy"
+    ]
+  },
+  {
+    "category": "men-shoes",
+    "code": "MEN-SHOES-04",
+    "name": {
+      "en": "Canvas Low-Top Sneakers",
+      "ar": "سنيكرز قماش منخفض"
+    },
+    "description": {
+      "en": "Classic canvas lace-up sneakers with a rubber toe bumper and grippy outsole. Available in selected sizes and colors. Price includes tax.",
+      "ar": "سنيكرز قماش كلاسيكي بأربطة ومقدمة مطاطية ونعل ثابت. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 899,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44",
+      "45"
+    ],
+    "colors": [
+      "black",
+      "pink",
+      "beige"
+    ]
+  },
+  {
+    "category": "woman-top-wear",
+    "code": "WOMAN-TOP-01",
+    "name": {
+      "en": "Ribbed Cotton T-Shirt",
+      "ar": "تيشيرت قطني مضلع"
+    },
+    "description": {
+      "en": "Stretch cotton rib with a neat crew neck and comfortable fitted shape. Available in selected sizes and colors. Price includes tax.",
+      "ar": "قطن مضلع مرن برقبة دائرية وقصة قريبة من الجسم ومريحة. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 329,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "XXXL"
+    ],
+    "colors": [
+      "black",
+      "white",
+      "navy"
+    ]
+  },
+  {
+    "category": "woman-top-wear",
+    "code": "WOMAN-TOP-02",
+    "name": {
+      "en": "Linen-Blend Button Blouse",
+      "ar": "بلوزة بأزرار من مزيج الكتان"
+    },
+    "description": {
+      "en": "Airy linen-blend blouse with a relaxed cut and easy button-front fastening. Available in selected sizes and colors. Price includes tax.",
+      "ar": "بلوزة خفيفة من مزيج الكتان بقصة واسعة وأزرار أمامية. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 749,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "XXXL"
+    ],
+    "colors": [
+      "blue",
+      "beige",
+      "white"
+    ]
+  },
+  {
+    "category": "woman-top-wear",
+    "code": "WOMAN-TOP-03",
+    "name": {
+      "en": "Relaxed Knit Cardigan",
+      "ar": "كارديجان تريكو مريح"
+    },
+    "description": {
+      "en": "Soft midweight knit cardigan with front buttons and dropped shoulders. Available in selected sizes and colors. Price includes tax.",
+      "ar": "كارديجان تريكو ناعم متوسط السمك بأزرار أمامية وأكتاف ساقطة. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 1099,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "XXXL"
+    ],
+    "colors": [
+      "grey",
+      "olive",
+      "navy"
+    ]
+  },
+  {
+    "category": "woman-top-wear",
+    "code": "WOMAN-TOP-04",
+    "name": {
+      "en": "Cotton Crew-Neck Sweatshirt",
+      "ar": "سويت شيرت قطني برقبة دائرية"
+    },
+    "description": {
+      "en": "Brushed cotton-blend sweatshirt with ribbed edges and a relaxed everyday fit. Available in selected sizes and colors. Price includes tax.",
+      "ar": "سويت شيرت من مزيج القطن المبطن بحواف مضلعة وقصة يومية مريحة. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 799,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "XXXL"
+    ],
+    "colors": [
+      "black",
+      "pink",
+      "beige"
+    ]
+  },
+  {
+    "category": "woman-pants",
+    "code": "WOMAN-PANTS-01",
+    "name": {
+      "en": "High-Waist Straight Jeans",
+      "ar": "جينز مستقيم بخصر مرتفع"
+    },
+    "description": {
+      "en": "Stretch denim jeans with a high-rise waistband and straight-leg silhouette. Available in selected sizes and colors. Price includes tax.",
+      "ar": "جينز دنيم مرن بخصر مرتفع وقصة مستقيمة. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 999,
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36",
+      "38",
+      "40"
+    ],
+    "colors": [
+      "black",
+      "white",
+      "navy"
+    ]
+  },
+  {
+    "category": "woman-pants",
+    "code": "WOMAN-PANTS-02",
+    "name": {
+      "en": "Wide-Leg Linen Trousers",
+      "ar": "بنطلون كتان واسع الساق"
+    },
+    "description": {
+      "en": "Breathable linen-blend trousers with wide legs and a comfortable waistband. Available in selected sizes and colors. Price includes tax.",
+      "ar": "بنطلون من مزيج الكتان المسامي بساق واسعة وخصر مريح. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 1099,
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36",
+      "38",
+      "40"
+    ],
+    "colors": [
+      "blue",
+      "beige",
+      "white"
+    ]
+  },
+  {
+    "category": "woman-pants",
+    "code": "WOMAN-PANTS-03",
+    "name": {
+      "en": "Tailored Straight-Leg Pants",
+      "ar": "بنطلون رسمي بقصة مستقيمة"
+    },
+    "description": {
+      "en": "Structured woven trousers with pressed creases, belt loops and side pockets. Available in selected sizes and colors. Price includes tax.",
+      "ar": "بنطلون بقماش منسوج وكسرات أمامية وحلقات حزام وجيوب جانبية. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 1199,
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36",
+      "38",
+      "40"
+    ],
+    "colors": [
+      "grey",
+      "olive",
+      "navy"
+    ]
+  },
+  {
+    "category": "woman-pants",
+    "code": "WOMAN-PANTS-04",
+    "name": {
+      "en": "Soft Cotton Joggers",
+      "ar": "جوجر قطني ناعم"
+    },
+    "description": {
+      "en": "Soft cotton-blend joggers with a drawstring waist and gently tapered legs. Available in selected sizes and colors. Price includes tax.",
+      "ar": "جوجر من مزيج القطن الناعم برباط خصر وساقين مدببتين برفق. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 749,
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36",
+      "38",
+      "40"
+    ],
+    "colors": [
+      "black",
+      "pink",
+      "beige"
+    ]
+  },
+  {
+    "category": "woman-shoes",
+    "code": "WOMAN-SHOES-01",
+    "name": {
+      "en": "Minimal Leather Sneakers",
+      "ar": "سنيكرز جلد بسيط"
+    },
+    "description": {
+      "en": "Clean leather lace-up sneakers with a soft lining and cushioned footbed. Available in selected sizes and colors. Price includes tax.",
+      "ar": "سنيكرز جلد بأربطة وتصميم بسيط وبطانة ناعمة وفرشة مبطنة. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 1499,
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "colors": [
+      "black",
+      "white",
+      "navy"
+    ]
+  },
+  {
+    "category": "woman-shoes",
+    "code": "WOMAN-SHOES-02",
+    "name": {
+      "en": "Classic Ballet Flats",
+      "ar": "حذاء باليرينا كلاسيكي"
+    },
+    "description": {
+      "en": "Flexible everyday ballet flats with a rounded toe and padded insole. Available in selected sizes and colors. Price includes tax.",
+      "ar": "باليرينا يومي مرن بمقدمة مستديرة ونعل داخلي مبطن. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 899,
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "colors": [
+      "blue",
+      "beige",
+      "white"
+    ]
+  },
+  {
+    "category": "woman-shoes",
+    "code": "WOMAN-SHOES-03",
+    "name": {
+      "en": "Suede Ankle Boots",
+      "ar": "بوت شمواه للكاحل"
+    },
+    "description": {
+      "en": "Suede ankle boots with an easy side zip and a comfortable low block heel. Available in selected sizes and colors. Price includes tax.",
+      "ar": "بوت شمواه للكاحل بسحاب جانبي وكعب عريض منخفض ومريح. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 1999,
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "colors": [
+      "grey",
+      "olive",
+      "navy"
+    ]
+  },
+  {
+    "category": "woman-shoes",
+    "code": "WOMAN-SHOES-04",
+    "name": {
+      "en": "Lightweight Knit Trainers",
+      "ar": "حذاء رياضي تريكو خفيف"
+    },
+    "description": {
+      "en": "Breathable knit trainers with a flexible sole for comfortable daily walking. Available in selected sizes and colors. Price includes tax.",
+      "ar": "حذاء رياضي بتريكو مسامي ونعل مرن للمشي اليومي المريح. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 1299,
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "colors": [
+      "black",
+      "pink",
+      "beige"
+    ]
+  },
+  {
+    "category": "kids-top-wear",
+    "code": "KIDS-TOP-01",
+    "name": {
+      "en": "Adventure Graphic T-Shirt",
+      "ar": "تيشيرت أطفال بطبعة مغامرات"
+    },
+    "description": {
+      "en": "Soft cotton tee with a playful graphic and a comfortable regular fit. Available in selected sizes and colors. Price includes tax.",
+      "ar": "تيشيرت قطني ناعم بطبعة مرحة وقصة عادية مريحة. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 249,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "colors": [
+      "black",
+      "white",
+      "navy"
+    ]
+  },
+  {
+    "category": "kids-top-wear",
+    "code": "KIDS-TOP-02",
+    "name": {
+      "en": "Striped Long-Sleeve Top",
+      "ar": "تيشيرت أطفال مخطط بأكمام طويلة"
+    },
+    "description": {
+      "en": "Cotton jersey top with long sleeves and classic stripes for easy layering. Available in selected sizes and colors. Price includes tax.",
+      "ar": "تيشيرت قطني بأكمام طويلة وخطوط كلاسيكية مناسب لارتداء طبقات. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 329,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "colors": [
+      "blue",
+      "beige",
+      "white"
+    ]
+  },
+  {
+    "category": "kids-top-wear",
+    "code": "KIDS-TOP-03",
+    "name": {
+      "en": "Cozy Fleece Pullover Hoodie",
+      "ar": "هودي أطفال فليس دافئ"
+    },
+    "description": {
+      "en": "Warm fleece hoodie with a kangaroo pocket and soft ribbed cuffs. Available in selected sizes and colors. Price includes tax.",
+      "ar": "هودي فليس دافئ بجيب أمامي وأساور مضلعة ناعمة. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 599,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "colors": [
+      "grey",
+      "olive",
+      "navy"
+    ]
+  },
+  {
+    "category": "kids-top-wear",
+    "code": "KIDS-TOP-04",
+    "name": {
+      "en": "Cotton Pique Polo",
+      "ar": "بولو أطفال من القطن البيكيه"
+    },
+    "description": {
+      "en": "Breathable cotton pique polo with a soft collar for school and weekends. Available in selected sizes and colors. Price includes tax.",
+      "ar": "بولو بيكيه قطني مسامي بياقة ناعمة للمدرسة والعطلات. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 349,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "colors": [
+      "black",
+      "pink",
+      "beige"
+    ]
+  },
+  {
+    "category": "kids-pants",
+    "code": "KIDS-PANTS-01",
+    "name": {
+      "en": "Pull-On Cotton Joggers",
+      "ar": "جوجر أطفال قطني سهل الارتداء"
+    },
+    "description": {
+      "en": "Comfortable cotton joggers with a stretchy waist and practical side pockets. Available in selected sizes and colors. Price includes tax.",
+      "ar": "جوجر قطني مريح بخصر مطاطي وجيوب جانبية عملية. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 399,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "colors": [
+      "black",
+      "white",
+      "navy"
+    ]
+  },
+  {
+    "category": "kids-pants",
+    "code": "KIDS-PANTS-02",
+    "name": {
+      "en": "Stretch Denim Jeans",
+      "ar": "جينز أطفال دنيم مرن"
+    },
+    "description": {
+      "en": "Soft stretch jeans with a comfortable waistband and durable everyday finish. Available in selected sizes and colors. Price includes tax.",
+      "ar": "جينز مرن وناعم بخصر مريح وتشطيب متين للاستخدام اليومي. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 549,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "colors": [
+      "blue",
+      "beige",
+      "white"
+    ]
+  },
+  {
+    "category": "kids-pants",
+    "code": "KIDS-PANTS-03",
+    "name": {
+      "en": "Adventure Cargo Pants",
+      "ar": "بنطلون أطفال كارجو للمغامرات"
+    },
+    "description": {
+      "en": "Durable cotton cargo pants with roomy pockets for active days outdoors. Available in selected sizes and colors. Price includes tax.",
+      "ar": "كارجو قطني متين بجيوب واسعة للأيام النشطة خارج المنزل. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 599,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "colors": [
+      "grey",
+      "olive",
+      "navy"
+    ]
+  },
+  {
+    "category": "kids-pants",
+    "code": "KIDS-PANTS-04",
+    "name": {
+      "en": "Soft Cotton Chinos",
+      "ar": "تشينو أطفال قطني ناعم"
+    },
+    "description": {
+      "en": "Light cotton twill chinos with an easy fit for school and family outings. Available in selected sizes and colors. Price includes tax.",
+      "ar": "تشينو تويل قطني خفيف بقصة مريحة للمدرسة والخروجات العائلية. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 449,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "colors": [
+      "black",
+      "pink",
+      "beige"
+    ]
+  },
+  {
+    "category": "kids-shoes",
+    "code": "KIDS-SHOES-01",
+    "name": {
+      "en": "Velcro Everyday Sneakers",
+      "ar": "سنيكرز أطفال يومي بلاصق"
+    },
+    "description": {
+      "en": "Easy hook-and-loop fastening, padded collars and flexible soles for daily play. Available in selected sizes and colors. Price includes tax.",
+      "ar": "إغلاق سهل بلاصق وحواف مبطنة ونعل مرن للعب اليومي. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 699,
+    "sizes": [
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35"
+    ],
+    "colors": [
+      "black",
+      "white",
+      "navy"
+    ]
+  },
+  {
+    "category": "kids-shoes",
+    "code": "KIDS-SHOES-02",
+    "name": {
+      "en": "Playground Mesh Trainers",
+      "ar": "حذاء أطفال شبكي للعب"
+    },
+    "description": {
+      "en": "Light mesh trainers with cushioned footbeds and grippy rubber outsoles. Available in selected sizes and colors. Price includes tax.",
+      "ar": "حذاء شبكي خفيف بفرشة مبطنة ونعل مطاطي ثابت. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 749,
+    "sizes": [
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35"
+    ],
+    "colors": [
+      "blue",
+      "beige",
+      "white"
+    ]
+  },
+  {
+    "category": "kids-shoes",
+    "code": "KIDS-SHOES-03",
+    "name": {
+      "en": "Canvas Slip-On Shoes",
+      "ar": "حذاء أطفال قماش سهل الارتداء"
+    },
+    "description": {
+      "en": "Simple canvas slip-ons with elastic side panels for easy on-and-off wear. Available in selected sizes and colors. Price includes tax.",
+      "ar": "حذاء قماشي بسيط بجوانب مطاطية لسهولة الارتداء والخلع. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 499,
+    "sizes": [
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35"
+    ],
+    "colors": [
+      "grey",
+      "olive",
+      "navy"
+    ]
+  },
+  {
+    "category": "kids-shoes",
+    "code": "KIDS-SHOES-04",
+    "name": {
+      "en": "Lightweight School Shoes",
+      "ar": "حذاء أطفال مدرسي خفيف"
+    },
+    "description": {
+      "en": "Easy-clean school shoes with padded insoles and practical hook-and-loop straps. Available in selected sizes and colors. Price includes tax.",
+      "ar": "حذاء مدرسي سهل التنظيف بنعل داخلي مبطن وأشرطة لاصقة عملية. متوفر بمقاسات وألوان مختارة. السعر شامل الضريبة."
+    },
+    "price": 799,
+    "sizes": [
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35"
+    ],
+    "colors": [
+      "black",
+      "pink",
+      "beige"
+    ]
+  }
+]

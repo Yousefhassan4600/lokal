@@ -1,0 +1,19 @@
+{
+    "Rate your order": "قيّم طلبك",
+    "Order": "طلب",
+    "Your review has been received.": "تم استلام تقييمك.",
+    "Product rating": "تقييم المنتج",
+    "Store rating": "تقييم المتجر",
+    "Comment": "تعليق",
+    "optional": "اختياري",
+    "Send review": "إرسال التقييم",
+    "This order is not available for rating yet.": "هذا الطلب غير متاح للتقييم حتى الآن.",
+    "Thank you for your review.": "شكرًا لتقييمك.",
+    "This order cannot be rated again.": "لا يمكن تقييم هذا الطلب مرة أخرى.",
+    "Tell us about your experience": "أخبرنا عن تجربتك",
+    "3D preview": "معاينة ثلاثية الأبعاد",
+    "Drag to rotate. Scroll or pinch to zoom.": "اسحب للتدوير. مرّر أو استخدم إصبعين للتكبير.",
+    "Save the product after uploading a GLB to preview it.": "احفظ المنتج بعد رفع ملف GLB لمعاينته.",
+    "Loading 3D model...": "جارٍ تحميل النموذج ثلاثي الأبعاد...",
+    "Unable to load the 3D model.": "تعذر تحميل النموذج ثلاثي الأبعاد."
+}

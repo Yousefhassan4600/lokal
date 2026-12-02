@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lokal — 3D showroom prototype</title>
+<script type="importmap">
+{ "imports": { "three": "/showroom/proto/three/three.module.js", "three/examples/jsm/": "/showroom/proto/three/jsm/" } }
+</script>
+<style>
+    html, body { margin: 0; height: 100%; background: #07080a; color: #fff6e8; font: 14px system-ui, sans-serif; overflow: hidden; }
+    #host { position: fixed; inset: 0; }
+    .ui { position: fixed; z-index: 2; }
+    .bar { top: 14px; left: 14px; right: 14px; display: flex; gap: 8px; align-items: center; pointer-events: none; }
+    .bar > * { pointer-events: auto; }
+    .chip { padding: 8px 14px; border-radius: 999px; border: 1px solid #ffffff2e; background: #120c08b3; color: inherit; backdrop-filter: blur(10px); cursor: pointer; font: 500 13px system-ui; }
+    .chip[aria-pressed=true] { background: #fff6e8; color: #120c08; }
+    .spacer { flex: 1; }
+    #back[hidden], #panel[hidden], #hint[hidden] { display: none; }
+    #panel { left: clamp(14px, 4vw, 48px); bottom: clamp(14px, 5vh, 44px); width: min(360px, calc(100vw - 28px)); padding: 18px 20px 14px; border-radius: 18px; background: #1b130dc7; border: 1px solid #f3d7ac33; backdrop-filter: blur(14px); box-shadow: 0 20px 50px #0007; animation: up .6s cubic-bezier(.2,.7,.25,1) both; }
+    @keyframes up { from { opacity: 0; transform: translateY(16px); } }
+    #panel h2 { margin: 0 28px 6px 0; font: 600 22px/1.15 system-ui; }
+    #panel .price { margin: 0 0 12px; color: #ffdcaa; font-weight: 500; }
+    #panel .sw { display: flex; gap: 9px; margin-bottom: 12px; }
+    #panel .sw button { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #ffffff30; box-shadow: inset 0 0 0 2px #1b130d; cursor: pointer; }
+    #panel .sw button[aria-checked=true] { border-color: #fff6e8; }
+    #panel .count { margin: 0; font-size: 11px; letter-spacing: .18em; opacity: .6; }
+    #panel .x { position: absolute; top: 12px; right: 12px; width: 28px; height: 28px; border-radius: 50%; border: 1px solid #ffffff30; background: #ffffff10; color: inherit; cursor: pointer; }
+    #hint { left: 50%; bottom: 26px; translate: -50% 0; padding: 9px 16px; border-radius: 999px; background: #120c08aa; backdrop-filter: blur(8px); font-size: 13px; }
+    #fps { opacity: .5; font: 12px ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<div id="host"></div>
+<div class="ui bar">
+    <button class="chip" id="back" hidden>← Sections</button>
+    <span class="spacer"></span>
+    <span id="fps"></span>
+    <button class="chip" data-mode="all" aria-pressed="true">All categories</button>
+    <button class="chip" data-mode="two">2 categories</button>
+    <button class="chip" data-mode="one">1 category</button>
+    <button class="chip" id="replay">Replay entrance</button>
+</div>
+<p class="ui" id="hint">Click to enter</p>
+<div class="ui" id="panel" hidden></div>
+<script type="module">
+const { createShowroom } = await import('/showroom/proto/engine.js?v=' + Date.now());
+const html = await fetch('/en').then(r => r.text());
+const page = JSON.parse(html.match(/<script[^>]*data-page[^>]*>([\s\S]*?)<\/script>/)[1]);
+const all = page.props.categories, currency = page.props.currency, store = page.props.store;
+const host = document.getElementById('host'), panel = document.getElementById('panel'), hint = document.getElementById('hint'), back = document.getElementById('back');
+let room, set = 'all', product = null, pidx = 0, ptotal = 0, color = 0;
+const money = n => new Intl.NumberFormat('en-US').format(n);
+function renderPanel() {
+    if (!product) { panel.hidden = true; return; }
+    panel.hidden = false;
+    panel.innerHTML = `<button class="x" aria-label="Close">×</button><h2>${product.name}</h2>
+        <p class="price">${money(product.price)} <small>${currency}</small></p>
+        ${product.colors.length > 1 ? `<div class="sw">${product.colors.map((c, i) => `<button style="background:${c.hex}" aria-checked="${i === color}" title="${c.name}" data-i="${i}"></button>`).join('')}</div>` : ''}
+        <p class="count">${String(pidx + 1).padStart(2, '0')} / ${String(ptotal).padStart(2, '0')} · SCROLL FOR MORE</p>`;
+    panel.querySelector('.x').onclick = () => room.closeProduct();
+    panel.querySelectorAll('.sw button').forEach(b => b.onclick = () => { color = +b.dataset.i; room.pickColor(color); renderPanel(); });
+}
+function build() {
+    room?.dispose();
+    const cats = set === 'one' ? all.slice(0, 1) : set === 'two' ? all.slice(0, 2) : all;
+    room = createShowroom(host, { storeName: store.name, logo: store.transparent_logo, categories: cats }, {
+        mode(m, booth) {
+            back.hidden = !((m === 'booth' && cats.length > 1) || m === 'fixture' || m === 'product'); back.textContent = m === 'booth' ? '← Sections' : '← Back';
+            hint.hidden = m === 'product';
+            hint.textContent = m === 'street' ? 'Click to enter' : m === 'hall' ? 'Pick a section' : m === 'booth' ? 'Tap the shoes or a rack to look closer' : m === 'fixture' ? 'Tap a product · or scroll to browse' : '';
+        },
+        product(p, i, total) { product = p; pidx = i; ptotal = total; color = 0; renderPanel(); },
+    });
+    hint.hidden = false; hint.textContent = 'Click to enter';
+    setTimeout(() => room.enter(), 1600);
+}
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
+    set = b.dataset.mode; document.querySelectorAll('[data-mode]').forEach(x => x.setAttribute('aria-pressed', x === b)); build();
+});
+document.getElementById('replay').onclick = build;
+back.onclick = () => room.back();
+// fps meter
+let frames = 0, t0 = performance.now();
+(function tick() { frames++; const t = performance.now(); if (t - t0 > 1000) { document.getElementById('fps').textContent = frames + ' fps'; frames = 0; t0 = t; } requestAnimationFrame(tick); })();
+window.__room = () => room;
+build();
+</script>
+</body>
+</html>
