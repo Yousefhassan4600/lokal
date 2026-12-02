@@ -2,7 +2,10 @@
 
 use App\Http\Controllers\Admin\OrderPrintController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\AccountController;
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\StoreAuthController;
+use App\Http\Middleware\EnsureStoreCustomer;
 use App\Http\Middleware\SetAdminLocale;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -103,8 +106,26 @@ Route::get('/cart', [CartController::class, 'show'])->name('cart.show');
 Route::post('/cart/items', [CartController::class, 'store'])->name('cart.items.store');
 Route::patch('/cart/items/{item}', [CheckoutController::class, 'update'])->whereNumber('item')->name('cart.items.update');
 Route::post('/cart/coupon', [CheckoutController::class, 'coupon'])->name('cart.coupon');
-Route::post('/checkout', [CheckoutController::class, 'place'])->name('checkout.place');
-Route::get('/{locale}/checkout', [CheckoutController::class, 'page'])->whereIn('locale', ['en', 'ar'])->name('checkout');
+Route::post('/checkout', [CheckoutController::class, 'place'])->middleware(EnsureStoreCustomer::class.':profile')->name('checkout.place');
+Route::get('/{locale}/checkout', [CheckoutController::class, 'page'])->whereIn('locale', ['en', 'ar'])
+    ->middleware(EnsureStoreCustomer::class.':profile')->name('checkout');
+
+// Shopper sign in (phone + code), account, addresses and orders.
+Route::get('/{locale}/{screen}', [StoreAuthController::class, 'page'])
+    ->whereIn('locale', ['en', 'ar'])->whereIn('screen', ['login', 'register', 'verify'])->name('store.auth');
+Route::post('/auth/send', [StoreAuthController::class, 'send'])->middleware('throttle:10,1')->name('store.auth.send');
+Route::post('/auth/resend', [StoreAuthController::class, 'resend'])->middleware('throttle:6,1')->name('store.auth.resend');
+Route::post('/auth/verify', [StoreAuthController::class, 'verify'])->middleware('throttle:10,1')->name('store.auth.verify');
+Route::post('/auth/logout', [StoreAuthController::class, 'logout'])->name('store.auth.logout');
+Route::middleware(EnsureStoreCustomer::class)->group(function (): void {
+    Route::get('/{locale}/account', [AccountController::class, 'page'])->whereIn('locale', ['en', 'ar'])->name('account');
+    Route::get('/{locale}/account/orders/{order}', [AccountController::class, 'order'])->whereIn('locale', ['en', 'ar'])->whereNumber('order')->name('account.order');
+    Route::put('/account/profile', [AccountController::class, 'profile'])->name('account.profile');
+    Route::post('/account/addresses', [AccountController::class, 'storeAddress'])->name('account.addresses.store');
+    Route::put('/account/addresses/{address}', [AccountController::class, 'updateAddress'])->whereNumber('address')->name('account.addresses.update');
+    Route::post('/account/addresses/{address}/default', [AccountController::class, 'defaultAddress'])->whereNumber('address')->name('account.addresses.default');
+    Route::delete('/account/addresses/{address}', [AccountController::class, 'destroyAddress'])->whereNumber('address')->name('account.addresses.destroy');
+});
 
 Route::middleware(['auth', SetAdminLocale::class])->group(function (): void {
     Route::get('/admin/orders/{order}/receipt', [OrderPrintController::class, 'receipt'])->middleware('signed')->name('order.receipt');

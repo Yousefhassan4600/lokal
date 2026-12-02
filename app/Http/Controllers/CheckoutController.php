@@ -12,6 +12,8 @@ use App\Models\Customer;
 use App\Models\PaymentMethod;
 use App\Models\Setting;
 use App\Services\Orders\PlaceOrder;
+use App\Support\Storefront\StoreData;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -38,6 +40,8 @@ class CheckoutController extends Controller
                 'logo' => ! empty($settings['transparent_logo']) ? Storage::disk('public')->url($settings['transparent_logo']) : null,
             ],
             'cart' => $this->payload($this->cart($request)),
+            'customer' => StoreData::customer(Auth::guard('customer')->user()),
+            'addresses' => StoreData::addresses(Auth::guard('customer')->user()),
             'cities' => City::where('is_active', true)
                 ->with(['areas' => fn ($query) => $query->where('is_active', true)->orderBy('id')])
                 ->orderBy('id')->get()
@@ -106,40 +110,19 @@ class CheckoutController extends Controller
     {
         $this->useLocale($request);
         $data = $request->validate([
-            'name' => ['required', 'string', 'max:120'],
-            'phone' => ['required', 'string', 'max:20', 'regex:/^\+?[0-9 ]{7,20}$/'],
-            'email' => ['nullable', 'email', 'max:160'],
-            'city_id' => ['required', 'integer'],
-            'area_id' => ['required', 'integer'],
-            'street_name' => ['required', 'string', 'max:190'],
-            'building_name' => ['nullable', 'string', 'max:60'],
-            'floor_number' => ['nullable', 'string', 'max:20'],
-            'apartment_number' => ['nullable', 'string', 'max:20'],
+            'address_id' => ['required', 'integer'],
             'notes' => ['nullable', 'string', 'max:500'],
             'payment_method_id' => ['required', 'integer'],
-        ]);
+        ], ['address_id.required' => __('Choose a delivery address.')]);
         abort_if(PaymentMethod::whereKey($data['payment_method_id'])->value('slug') === 'wallet', 422, __('Choose another payment method.'));
         $cart = $this->cart($request);
         abort_unless($cart && $cart->items()->exists(), 422, __('Your bag is empty.'));
-        $city = City::where('is_active', true)->findOrFail($data['city_id']);
-        $area = $city->areas()->where('is_active', true)->findOrFail($data['area_id']);
+        // Orders are placed by the signed-in, verified customer, to one of their saved addresses.
+        $customer = Auth::guard('customer')->user();
+        $address = $customer->addresses()->find($data['address_id']);
+        abort_unless($address, 422, __('Choose one of your saved addresses.'));
 
-        $order = DB::transaction(function () use ($data, $cart, $city, $area, $placeOrder) {
-            $phone = preg_replace('/\s+/', '', $data['phone']);
-            $customer = Customer::withTrashed()->firstOrCreate(['phone' => $phone], ['full_name' => $data['name'], 'is_active' => true]);
-            abort_unless($customer->is_active && ! $customer->trashed(), 422, __('This phone number cannot place orders. Please contact the store.'));
-            $customer->full_name = $data['name'];
-            if (! empty($data['email']) && ! Customer::where('email', $data['email'])->whereKeyNot($customer->id)->exists()) {
-                $customer->email = $data['email'];
-            }
-            $customer->save();
-
-            $address = Address::create([
-                'customer_id' => $customer->id, 'country_id' => $city->country_id ?? Country::where('is_active', true)->orderBy('sort')->value('id'), 'city_id' => $city->id, 'area_id' => $area->id,
-                'street_name' => $data['street_name'], 'building_name' => $data['building_name'] ?? null,
-                'floor_number' => $data['floor_number'] ?? null, 'apartment_number' => $data['apartment_number'] ?? null,
-            ]);
-
+        $order = DB::transaction(function () use ($data, $cart, $customer, $address, $placeOrder) {
             $order = $placeOrder->handle([
                 'customer_id' => $customer->id,
                 'address_id' => $address->id,
@@ -160,7 +143,7 @@ class CheckoutController extends Controller
         });
         $request->session()->forget('cart_token');
 
-        return response()->json(['invoice' => $order->invoice_number, 'total' => (float) $order->total]);
+        return response()->json(['invoice' => $order->invoice_number, 'total' => (float) $order->total, 'id' => $order->id]);
     }
 
     /** JSON calls carry the page language (?locale=ar) so names and messages match the page. */

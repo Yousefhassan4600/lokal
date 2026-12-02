@@ -98,6 +98,14 @@
 }
 .s3d-tabs button[aria-current] { background: #fff6e8; color: #1b130d; }
 .s3d-hint:has(+ .s3d-tabs) { bottom: calc(clamp(16px, 4dvh, 40px) + env(safe-area-inset-bottom) + 58px); }
+/* Account button: always in the top corner, above the street photo too. */
+.s3d-account {
+    position: fixed; top: calc(18px + env(safe-area-inset-top)); inset-inline-end: clamp(14px, 3vw, 40px); z-index: 21;
+    display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
+    background: #1b130dc7; border: 1px solid #f3d7ac44; color: #fff6e8; backdrop-filter: blur(10px);
+    font: 700 13px system-ui; letter-spacing: .04em; text-decoration: none; transition: transform .2s, background .2s;
+}
+.s3d-account:hover { transform: translateY(-1px); background: #2a1e15e0; }
 /* Notch / home-bar safe areas. */
 .s3d-back { top: calc(18px + env(safe-area-inset-top)); }
 .s3d-bag { bottom: calc(clamp(12px, 4dvh, 36px) + env(safe-area-inset-bottom)); }
@@ -121,7 +129,8 @@
     .s3d-swatches button { width: 30px; height: 30px; }
     .s3d-sizes button { min-width: 48px; height: 42px; }
     .s3d-add { height: 50px; }
-    .s3d-bag { top: calc(10px + env(safe-area-inset-top)); bottom: auto; inset-inline-end: 12px; width: 44px; }
+    .s3d-account { top: calc(12px + env(safe-area-inset-top)); inset-inline-end: 12px; width: 38px; height: 38px; }
+    .s3d-bag { top: calc(8px + env(safe-area-inset-top)); bottom: auto; inset-inline-end: 60px; width: 40px; }
     .s3d-bag span { min-width: 22px; height: 22px; font-size: 12px; }
     .s3d-tabs button { padding: 10px 15px; }
 }

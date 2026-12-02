@@ -1,6 +1,8 @@
 import { Head, Link } from '@inertiajs/react';
-import { ArrowLeft, Check, Lock, Minus, Plus, Tag, Trash2 } from 'lucide-react';
-import { useMemo, useState, type FormEvent } from 'react';
+import { Check, MapPin, Minus, Plus, Star, Tag, Trash2 } from 'lucide-react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import AddressForm from '../store/AddressForm';
+import { StoreHeader, type Address, type Customer } from '../store/shared';
 import './checkout.css';
 
 type Item = {
@@ -11,14 +13,14 @@ type Cart = { items: Item[]; count: number; subtotal: number; discount: number; 
 type Props = {
     locale: string; currency: string; store: { name: string; logo: string | null }; cart: Cart;
     cities: { id: number; name: string; areas: { id: number; name: string }[] }[];
+    customer: Customer; addresses: Address[];
     payments: { id: number; name: string; fee: number; details: string[] }[];
 };
-type Form = Record<'name' | 'phone' | 'email' | 'city_id' | 'area_id' | 'street_name' | 'building_name' | 'floor_number' | 'apartment_number' | 'notes', string>;
 
 const xsrf = () => decodeURIComponent(document.cookie.split('; ').find(c => c.startsWith('XSRF-TOKEN='))?.slice(11) ?? '');
 
 /** Light checkout: no 3D, one small CSS file, every change saved straight to the session cart. */
-export default function Checkout({ locale, currency, store, cart: initial, cities, payments }: Props) {
+export default function Checkout({ locale, currency, store, cart: initial, cities, payments, customer, addresses }: Props) {
     const ar = locale === 'ar';
     const t = (en: string, arabic: string) => ar ? arabic : en;
     const money = useMemo(() => new Intl.NumberFormat(ar ? 'ar-EG' : 'en-US', { maximumFractionDigits: 2 }), [ar]);
@@ -30,9 +32,18 @@ export default function Checkout({ locale, currency, store, cart: initial, citie
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [code, setCode] = useState('');
     const [payment, setPayment] = useState(payments[0]?.id ?? 0);
-    const [done, setDone] = useState<{ invoice: string; total: number } | null>(null);
-    const [form, setForm] = useState<Form>({ name: '', phone: '', email: '', city_id: '', area_id: '', street_name: '', building_name: '', floor_number: '', apartment_number: '', notes: '' });
-    const areas = cities.find(c => String(c.id) === form.city_id)?.areas ?? [];
+    const [done, setDone] = useState<{ invoice: string; total: number; id: number } | null>(null);
+    const [notes, setNotes] = useState('');
+    // Delivery goes to one of the customer's saved addresses (default first); new ones can be added here.
+    const [addressId, setAddressId] = useState<number | null>(addresses.find(a => a.is_default)?.id ?? addresses[0]?.id ?? null);
+    const [adding, setAdding] = useState(!addresses.length);
+    const [known, setKnown] = useState(() => addresses.map(a => a.id));
+    useEffect(() => { // a just-saved address becomes the selected one
+        const fresh = addresses.find(a => !known.includes(a.id));
+        if (fresh) { setAddressId(fresh.id); setAdding(false); }
+        else if (!addresses.some(a => a.id === addressId)) setAddressId(addresses[0]?.id ?? null);
+        setKnown(addresses.map(a => a.id));
+    }, [addresses]);
     const fee = payments.find(p => p.id === payment)?.fee ?? 0;
     const chosen = payments.find(p => p.id === payment);
 
@@ -44,6 +55,7 @@ export default function Checkout({ locale, currency, store, cart: initial, citie
                 headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest', 'X-XSRF-TOKEN': xsrf() },
             });
             const data = await response.json().catch(() => ({}));
+            if (response.status === 401) { window.location.href = `/${locale}/login`; return null; }
             if (!response.ok) {
                 if (data.errors) setErrors(Object.fromEntries(Object.entries(data.errors as Record<string, string[]>).map(([k, v]) => [k, v[0]])));
                 throw new Error(data.message || t('Something went wrong. Please try again.', 'حدث خطأ، حاول مرة أخرى.'));
@@ -63,26 +75,17 @@ export default function Checkout({ locale, currency, store, cart: initial, citie
         const next = await send<Cart>('coupon', '/cart/coupon', 'POST', { code: value });
         if (next) { setCart(next); setCode(''); }
     };
-    const field = (key: keyof Form) => ({
-        value: form[key], 'aria-invalid': !!errors[key] || undefined,
-        onChange: (e: { target: { value: string } }) => {
-            setForm(f => ({ ...f, [key]: e.target.value, ...(key === 'city_id' ? { area_id: '' } : {}) }));
-            setErrors(({ [key]: _, ...rest }) => rest);
-        },
-    });
-    async function placeOrder(event: FormEvent) {
-        event.preventDefault(); setErrors({});
-        const result = await send<{ invoice: string; total: number }>('place', '/checkout', 'POST', { ...form, payment_method_id: payment });
+    async function placeOrder(event?: FormEvent) {
+        event?.preventDefault(); setErrors({});
+        if (!addressId) { setErrors({ address_id: t('Choose a delivery address.', 'اختر عنوان التوصيل.') }); setAdding(true); return; }
+        const result = await send<{ invoice: string; total: number; id: number }>('place', '/checkout', 'POST', { address_id: addressId, notes, payment_method_id: payment });
         if (result) { setDone(result); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     }
 
     // Back links land straight in the hall (no street, no walk-in).
+    // Back links land straight in the hall (no street, no walk-in).
     const shop = `/${locale}?in`;
-    const header = <header className="co-top">
-        <Link href={shop} className="co-back"><ArrowLeft size={17}/>{t('Back to shop', 'العودة للمتجر')}</Link>
-        <Link href={shop} className="co-brand">{store.logo ? <img src={store.logo} alt={store.name}/> : store.name}</Link>
-        <span className="co-secure"><Lock size={13}/>{t('Secure checkout', 'دفع آمن')}</span>
-    </header>;
+    const header = <StoreHeader locale={locale} store={store} secure/>;
 
     if (done) return <main className="co" dir={ar ? 'rtl' : 'ltr'}>
         <Head title={t('Order placed', 'تم الطلب')}/>{header}
@@ -92,7 +95,10 @@ export default function Checkout({ locale, currency, store, cart: initial, citie
             <h1>{t('Thank you!', 'شكراً لك!')}</h1>
             <p>{t('We received your order and will call you to confirm delivery.', 'استلمنا طلبك وسنتصل بك لتأكيد التوصيل.')}</p>
             <dl><div><dt>{t('Order number', 'رقم الطلب')}</dt><dd>{done.invoice}</dd></div><div><dt>{t('Total', 'الإجمالي')}</dt><dd>{price(done.total)}</dd></div></dl>
-            <Link href={shop} className="co-cta">{t('Continue shopping', 'متابعة التسوق')}</Link>
+            <div className="co-done-actions">
+                <Link href={`/${locale}/account/orders/${done.id}`} className="co-cta">{t('View order', 'عرض الطلب')}</Link>
+                <Link href={shop} className="co-ghost">{t('Continue shopping', 'متابعة التسوق')}</Link>
+            </div>
         </section>
     </main>;
 
@@ -112,7 +118,8 @@ export default function Checkout({ locale, currency, store, cart: initial, citie
             <p className="co-eyebrow">{t('Checkout', 'إتمام الطلب')}</p>
             <h1>{t('Your bag', 'حقيبتك')} <span>{cart.count}</span></h1>
         </div>
-        <form className="co-grid" onSubmit={placeOrder} noValidate>
+        {/* Not a <form>: the address form nests inside, and forms can't be nested. */}
+        <div className="co-grid">
             <div className="co-main">
                 <section className="co-card">
                     <h2><i>01</i>{t('Items', 'المنتجات')}</h2>
@@ -136,27 +143,23 @@ export default function Checkout({ locale, currency, store, cart: initial, citie
                 </section>
 
                 <section className="co-card">
-                    <h2><i>02</i>{t('Delivery', 'التوصيل')}</h2>
-                    <div className="co-fields">
-                        <label className="is-wide"><span>{t('Full name', 'الاسم بالكامل')}</span><input autoComplete="name" required {...field('name')}/>{errors.name && <em>{errors.name}</em>}</label>
-                        <label><span>{t('Phone', 'رقم الهاتف')}</span><input type="tel" inputMode="tel" autoComplete="tel" dir="ltr" required {...field('phone')}/>{errors.phone && <em>{errors.phone}</em>}</label>
-                        <label><span>{t('Email (optional)', 'البريد (اختياري)')}</span><input type="email" autoComplete="email" dir="ltr" {...field('email')}/>{errors.email && <em>{errors.email}</em>}</label>
-                        <label><span>{t('City', 'المدينة')}</span><select required {...field('city_id')}>
-                            <option value="" disabled>{t('Choose city', 'اختر المدينة')}</option>
-                            {cities.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
-                        </select>{errors.city_id && <em>{errors.city_id}</em>}</label>
-                        <label><span>{t('Area', 'المنطقة')}</span><select required disabled={!areas.length} {...field('area_id')}>
-                            <option value="" disabled>{t('Choose area', 'اختر المنطقة')}</option>
-                            {areas.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}
-                        </select>{errors.area_id && <em>{errors.area_id}</em>}</label>
-                        <label className="is-wide"><span>{t('Street & landmark', 'الشارع وعلامة مميزة')}</span><input autoComplete="street-address" required {...field('street_name')}/>{errors.street_name && <em>{errors.street_name}</em>}</label>
-                        <div className="co-row3">
-                            <label><span>{t('Building', 'العمارة')}</span><input {...field('building_name')}/></label>
-                            <label><span>{t('Floor', 'الدور')}</span><input inputMode="numeric" {...field('floor_number')}/></label>
-                            <label><span>{t('Apartment', 'الشقة')}</span><input {...field('apartment_number')}/></label>
-                        </div>
-                        <label className="is-wide"><span>{t('Notes for the courier (optional)', 'ملاحظات للمندوب (اختياري)')}</span><textarea rows={2} {...field('notes')}/></label>
-                    </div>
+                    <h2><i>02</i>{t('Deliver to', 'التوصيل إلى')}<span className="co-h2-note">{customer.name} · <bdi dir="ltr">{customer.phone}</bdi></span></h2>
+                    {addresses.length > 0 && <div className="co-pick" role="radiogroup" aria-label={t('Delivery address', 'عنوان التوصيل')}>
+                        {addresses.map(a => <label key={a.id} className={a.id === addressId ? 'is-on' : ''}>
+                            <input type="radio" name="address" checked={a.id === addressId} onChange={() => { setAddressId(a.id); setErrors(({ address_id: _, ...rest }) => rest); }}/>
+                            <span className="co-dot"/>
+                            <span className="co-pick-body">
+                                <b><MapPin size={14}/>{a.place}{a.is_default && <i className="co-tag is-gold"><Star size={11}/>{t('Default', 'افتراضي')}</i>}</b>
+                                <span>{a.line}</span>
+                            </span>
+                        </label>)}
+                    </div>}
+                    {errors.address_id && <p className="co-error" role="alert">{errors.address_id}</p>}
+                    {adding
+                        ? <div className="co-add-panel"><AddressForm locale={locale} cities={cities} compact onCancel={addresses.length ? () => setAdding(false) : undefined}/></div>
+                        : <button type="button" className="co-add-line" onClick={() => setAdding(true)}><Plus size={16}/>{t('Add a new address', 'أضف عنواناً جديداً')}</button>}
+                    <label className="co-notes"><span>{t('Notes for the courier (optional)', 'ملاحظات للمندوب (اختياري)')}</span>
+                        <textarea rows={2} value={notes} onChange={e => setNotes(e.target.value)}/></label>
                 </section>
 
                 <section className="co-card">
@@ -187,10 +190,10 @@ export default function Checkout({ locale, currency, store, cart: initial, citie
                     <button type="button" disabled={!code.trim() || !!busy} onClick={() => applyCoupon(code.trim())}>{t('Apply', 'تطبيق')}</button>
                 </div>}
                 {error && <p className="co-error" role="alert">{error}</p>}
-                <button type="submit" className="co-cta" disabled={!!busy}>
+                <button type="button" className="co-cta" disabled={!!busy || adding && !addresses.length} onClick={placeOrder}>
                     {busy === 'place' ? t('Placing order…', 'جارٍ تنفيذ الطلب…') : <>{t('Place order', 'تأكيد الطلب')} · {price(cart.total + fee)}</>}
                 </button>
             </aside>
-        </form>
+        </div>
     </main>;
 }

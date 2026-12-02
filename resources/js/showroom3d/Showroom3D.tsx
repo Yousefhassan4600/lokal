@@ -2,6 +2,7 @@ import { Link, usePage } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Check, X } from 'lucide-react';
 import { createShowroom, type Mode, type Showroom, type ShowroomCategory, type ShowroomProduct } from './engine';
+import { AccountIcon } from '../store/shared';
 import './showroom3d.css';
 
 type Props = {
@@ -200,6 +201,7 @@ export default function Showroom3D({ store, categories, arabic, currency, cartCo
             {notice && <p className={'s3d-notice' + (notice.ok ? ' is-ok' : '')} role="status">{notice.ok && <Check size={14}/>}{notice.text}</p>}
             {focus.total > 1 && <p className="s3d-count">{String(color + 1).padStart(2, '0')} / {String(focus.total).padStart(2, '0')} · {touch ? t('SWIPE FOR MORE COLOURS', 'اسحب لألوان أخرى') : t('SCROLL FOR MORE COLOURS', 'مرّر لألوان أخرى')}</p>}
         </aside>}
+        <AccountIcon locale={arabic ? 'ar' : 'en'} className="s3d-account"/>
         {!outside && count > 0 && <Link href={`/${arabic ? 'ar' : 'en'}/checkout`} className="s3d-bag" key={bump} aria-label={t(`Bag, ${count} items — checkout`, `الحقيبة، ${count} قطع — إتمام الطلب`)}>
             <img src="/showroom/bag.webp" alt="" width={64} height={93} decoding="async"/>
             <span>{count > 99 ? '99+' : count}</span>
