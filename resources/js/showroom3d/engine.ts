@@ -50,6 +50,8 @@ export type Showroom = {
     /** Walk in from the door; `delay` lets the 2D street layer finish its shutter first. */
     /** `instant`: appear straight in the hall (e.g. coming back from checkout), no walk-in. */
     enter(delay?: number, instant?: boolean): Promise<void>;
+    /** Start-up assets loaded (or gave up waiting). */
+    ready: Promise<void>;
     openBooth(index: number): Promise<void>;
     /** Portrait screens: glide the hall view to another booth. */
     focusBooth(index: number): Promise<void>;
@@ -197,6 +199,12 @@ export function createShowroom(host: HTMLElement, data: ShowroomData, events: Sh
     const invalidate = (shadows = false) => { redraw = Math.max(redraw, 2); if (shadows) renderer.shadowMap.needsUpdate = true; };
     const assets = new LoadingManager();
     assets.onProgress = () => invalidate(true);
+    // Resolves once every texture, model and the HDRI queued at start-up has loaded (or after 8 s at most),
+    // so the page can keep its cover up instead of showing untextured, over-lit rooms.
+    let markReady = () => {};
+    const ready = new Promise<void>(resolve => { markReady = resolve; });
+    assets.onLoad = () => { invalidate(true); markReady(); };
+    window.setTimeout(() => markReady(), 8000);
     host.appendChild(renderer.domElement);
     Object.assign(renderer.domElement.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', display: 'block' });
 
@@ -285,6 +293,39 @@ export function createShowroom(host: HTMLElement, data: ShowroomData, events: Sh
         const uv = geo.getAttribute('uv') as BufferAttribute;
         for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * sx, uv.getY(i) * sy);
         uv.needsUpdate = true;
+    };
+    /**
+     * A garment's soft shadow on the booth wall: its own photo drawn in black at low opacity, a little lower
+     * and larger (as the spotlights would throw it). Follows colour changes; costs one quad per product.
+     */
+    const softCache = new WeakMap<Texture, Texture>();
+    /** A tiny blurred copy of a photo's silhouette (128 px), made once per photo: soft-edged shadows for free. */
+    const soft = (map: Texture) => {
+        let t = softCache.get(map);
+        const img = map.image as CanvasImageSource & { width?: number };
+        if (t || !img || !img.width) return t ?? null;
+        const [c, g2] = canvas(128, 128);
+        g2.filter = 'blur(5px)'; g2.drawImage(img, 6, 6, 116, 116);
+        t = new CanvasTexture(c); t.flipY = map.flipY;
+        softCache.set(map, t);
+        return t;
+    };
+    const wallShadow = (garment: Mesh) => {
+        const mat = new MeshBasicMaterial({ color: '#000000', transparent: true, opacity: .42, depthWrite: false });
+        mat.opacity = 0;
+        const shade = new Mesh(garment.geometry, mat);
+        shade.renderOrder = -1;
+        let seen: Texture | null = null;
+        shade.onBeforeRender = () => {
+            const map = (garment.material as MeshStandardMaterial).map;
+            if (map && (map !== seen || !mat.map)) {
+                const t = soft(map);
+                if (t) { seen = map; mat.map = t; mat.opacity = .42; mat.needsUpdate = true; }
+            }
+            if (shade.geometry !== garment.geometry) shade.geometry = garment.geometry;
+        };
+        garment.userData.wallShadow = shade;
+        return shade;
     };
     const contactShadow = (w: number, d: number, x: number, z: number, parent: Object3D, opacity = 1) => {
         const m = new Mesh(new PlaneGeometry(w, d), opacity === 1 ? shadowMat : new MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity }));
@@ -438,8 +479,8 @@ export function createShowroom(host: HTMLElement, data: ShowroomData, events: Sh
         g.add(key, key.target);
 
         // Sign with the live count
-        const sign = new Mesh(new PlaneGeometry(2.5, .94), new MeshBasicMaterial({ map: signTexture(category.name, category.products.length, arabic), transparent: true, toneMapped: false, color: new Color(2.3, 2.1, 1.85), depthWrite: false }));
-        sign.position.set(0, shape === 'arch' ? WALL_H - 1.05 : 3.2, wallZ + .02);
+        const sign = new Mesh(new PlaneGeometry(2.5, .94), new MeshBasicMaterial({ map: signTexture(category.name, category.products.length, arabic), transparent: true, toneMapped: false, color: new Color(.96, .93, .88), depthWrite: false })); // plain painted lettering: no glow
+        sign.position.set(0, shape === 'arch' ? WALL_H - .85 : 3.65, wallZ + .02);
         sign.scale.setScalar(.86);
         if (shape === 'arch') sign.scale.setScalar(.78);
         g.add(sign);
@@ -461,6 +502,14 @@ export function createShowroom(host: HTMLElement, data: ShowroomData, events: Sh
             const base = new Vector3(), q = new Quaternion(), s = new Vector3();
             mesh.matrixWorld.decompose(base, q, s);
             g.remove(mesh); scene.add(mesh); mesh.position.copy(base); mesh.quaternion.copy(q); mesh.scale.copy(s);
+            {
+                // On the wall behind, a little lower and larger, as the booth spotlights would throw it.
+                const shoe = zone.kind === 'shoes';
+                const shade = wallShadow(mesh);
+                shade.position.set(base.x + (shoe ? .06 : .1), base.y - (shoe ? .03 : .34), wallZ + .025);
+                shade.quaternion.copy(q); shade.scale.copy(s).multiplyScalar(shoe ? 1.08 : 1.07);
+                scene.add(shade);
+            }
             const slot: ProductSlot = {
                 product, booth: i, mesh, base, baseQuat: q, baseScale: s, hover: 0, hoverTarget: 0, colorIndex: 0, phase: 0,
                 zone, order: zone.slots.length,
@@ -524,19 +573,36 @@ export function createShowroom(host: HTMLElement, data: ShowroomData, events: Sh
         const row0 = Math.min(perRow, shownShoes.length);
         const shoeZone = row0 ? addZone('shoes', 0, SHELF_Y + .22 + (rows - 1) * .26, wallZ + .22,
             row0 * Math.min(SHOE_STEP * 1.3, (usable - .3) / row0) + .3, rows * .52 + .1) : null;
-        if (rows > 1) { sign.position.y += .42; sign.scale.setScalar(.7); }
+        if (rows > 1) { sign.position.y += .22; sign.scale.setScalar(.7); }
         for (let r = 0; r < rows; r++) {
             const row = shownShoes.slice(r * perRow, (r + 1) * perRow);
             const step = Math.min(SHOE_STEP * 1.3, (usable - .3) / row.length);
             const shelfLen = row.length * step + .3;
             const y = SHELF_Y + r * .52;
-            box(shelfLen, .03, .34, shelfMetal, 0, y, wallZ + .2, g);
-            box(shelfLen - .06, .01, .015, ledWarm, 0, y - .021, wallZ + .36, g);
-            for (const end of [-1, 1]) box(.03, .16, .03, black, end * (shelfLen / 2 - .2), y - .09, wallZ + .04, g);
+            // A real shelf: 4.5 cm oak plank, 32 cm deep, on two black steel wall brackets, LED under the front lip.
+            const plank = box(shelfLen, .045, .32, wood, 0, y, wallZ + .17, g); repeat(plank, shelfLen / 1.2, .3);
+            box(shelfLen - .06, .008, .012, ledWarm, 0, y - .027, wallZ + .3, g);
+            for (const end of [-1, 1]) {
+                const bx = end * (shelfLen / 2 - .22);
+                // Steel L-bracket: plate on the wall, arm under the plank, diagonal strut between them.
+                box(.025, .26, .012, black, bx, y - .15, wallZ + .006, g);
+                box(.022, .02, .28, black, bx, y - .0325, wallZ + .15, g);
+                const strut = box(.016, .3, .016, black, bx, y - .15, wallZ + .13, g);
+                strut.rotation.x = .84;
+            }
+            // Soft shadow the shelf throws on the wall under it (instead of a jagged shadow-map edge).
+            const under = new Mesh(new PlaneGeometry(shelfLen + .3, .5), new MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: .8 }));
+            under.position.set(0, y - .16, wallZ + .004); under.renderOrder = -1; g.add(under);
+            plank.userData.noShadow = true;
             row.forEach((product, k) => {
+                const sx = (k - (row.length - 1) / 2) * step;
                 const m = garment(product, .64, .42, 'shoe', k);
-                m.position.set((k - (row.length - 1) / 2) * step, y + .225, wallZ + .22);
+                // Soles on the plank: the photo's sole line sits ~8% above its bottom edge.
+                // Sunk 6 mm so the plank's front edge hides the sole line: reads as resting on it, not hovering.
+                m.position.set(sx, y + .0225 - .42 * .08 + .21 - .006, wallZ + .2);
                 g.add(m); addProduct(product, m, shoeZone!);
+                const foot = new Mesh(new PlaneGeometry(.56, .2), new MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: .85 }));
+                foot.rotation.x = -Math.PI / 2; foot.position.set(sx, y + .0235, wallZ + .2); foot.renderOrder = 4; g.add(foot);
             });
         }
 
@@ -546,10 +612,16 @@ export function createShowroom(host: HTMLElement, data: ShowroomData, events: Sh
             const hook = new Mesh(hookArcGeo, chrome);
             hook.position.set(hx, barY, z); hook.rotation.set(0, Math.PI / 2, -Math.PI * .2); g.add(hook);
             const len = Math.max(.02, barY - .03 - to);
-            const neck = new Mesh(neckGeo, chrome); neck.scale.y = len; neck.position.set(hx, barY - .03 - len / 2, z + .02); g.add(neck);
-            if (shoulders) for (const side of [-1, 1]) {
-                const arm = new Mesh(shoulderGeo, wood);
-                arm.position.set(hx + side * .105, to - .045, z - .012); arm.rotation.z = side * -.38; g.add(arm);
+            hook.userData.noShadow = true;
+            const neck = new Mesh(neckGeo, chrome); neck.userData.noShadow = true; neck.scale.y = len; neck.position.set(hx, barY - .03 - len / 2, z + .02); g.add(neck);
+            if (shoulders) {
+                // Hanger head where the neck meets the wood, then the shoulders just behind the fabric:
+                // only their top edge shows inside the neckline, like a real hanger.
+                const head = new Mesh(shoulderGeo, wood); head.scale.set(.16, 1.3, 1); head.position.set(hx, to - .04, z - .004); head.userData.noShadow = true; g.add(head);
+                for (const side of [-1, 1]) {
+                    const arm = new Mesh(shoulderGeo, wood); arm.userData.noShadow = true;
+                    arm.position.set(hx + side * .095, to - .082, z - .006); arm.rotation.z = side * -.3; g.add(arm);
+                }
             }
         };
         // Freestanding steel rail, like a showroom garment rack: two uprights, top bar, floor feet.
@@ -573,7 +645,7 @@ export function createShowroom(host: HTMLElement, data: ShowroomData, events: Sh
                 // Each garment hangs a little in front of the one before it, so every top's right side tucks
                 // under its neighbour and the last one is fully visible (mirrored for Arabic).
                 const z = fixtureZ + LAYER * (arabic ? shownTops.length - 1 - k : k);
-                const collarY = barY - .15;
+                const collarY = barY - .085;
                 hangOn(hx, barY, z, collarY, true);
                 const m = garment(product, 1.08, 1.08, 'top', k);
                 m.position.set(hx, collarY - .54 + .015, z + .006);
@@ -592,9 +664,9 @@ export function createShowroom(host: HTMLElement, data: ShowroomData, events: Sh
                 const clipY = barY - .13;
                 hangOn(hx, barY, z, clipY, false);
                 const clipBar = new Mesh(clipGeo, chrome); clipBar.position.set(hx, clipY, z); g.add(clipBar);
-                for (const c of [-1, 1]) box(.02, .06, .022, black, hx + c * .13, clipY - .03, z + .004, g);
+                for (const c of [-1, 1]) box(.022, .07, .02, black, hx + c * .13, clipY - .03, z + .01, g);
                 const m = garment(product, 1.04, 1.04, 'pants', k);
-                m.position.set(hx, clipY - .04 - .52, z);
+                m.position.set(hx, clipY - .52 + .005, z);
                 g.add(m); addProduct(product, m, zone);
             });
         }
@@ -611,7 +683,7 @@ export function createShowroom(host: HTMLElement, data: ShowroomData, events: Sh
         const m = o as Mesh;
         if (!m.isMesh) return;
         const lit = m.material instanceof MeshStandardMaterial;
-        m.castShadow = lit && m !== floorSkin && m.geometry.type !== 'PlaneGeometry' || allSlots().some(s => s.mesh === m);
+        m.castShadow = lit && m !== floorSkin && m.geometry.type !== 'PlaneGeometry' && m.material !== black && !m.userData.noShadow;
         m.receiveShadow = lit;
     });
 
@@ -654,7 +726,8 @@ export function createShowroom(host: HTMLElement, data: ShowroomData, events: Sh
     const hallPose = () => {
         if (narrow() && booths.length) {
             const b = booths[MathUtils.clamp(hallIndex, 0, booths.length - 1)];
-            const d = MathUtils.clamp(fitDistance(b.width * .72, aspect()), 6, HALL_D - .9);
+            // Always wider than the booth view (5.4 m): the whole booth plus a glimpse of its neighbours.
+            const d = MathUtils.clamp(fitDistance(Math.max(b.width * 1.15, 7.5), aspect()), 6, HALL_D - .9);
             const x = b.x + hallDrag;
             return pose(new Vector3(x, 1.8, d), new Vector3(x, 2, 0));
         }
@@ -664,7 +737,7 @@ export function createShowroom(host: HTMLElement, data: ShowroomData, events: Sh
     const boothPose = (i: number) => {
         if (narrow()) {
             // Floor to just above the sign, panned sideways by swiping.
-            const d = Math.min(Math.max(2.45 / Math.tan(MathUtils.degToRad(camera.fov / 2)), fitDistance(4.3, aspect())), HALL_D - .9);
+            const d = Math.min(Math.max(2.45 / Math.tan(MathUtils.degToRad(camera.fov / 2)), fitDistance(5.4, aspect())), HALL_D - .9);
             const half = Math.max(0, booths[i].width / 2 - visibleWidth(d) / 2 + .2);
             boothPan = MathUtils.clamp(boothPan, -half, half);
             const x = booths[i].x + boothPan;
@@ -683,7 +756,9 @@ export function createShowroom(host: HTMLElement, data: ShowroomData, events: Sh
         const slack = Math.max(0, (z.width + .3 - w) / 2);
         const cx = MathUtils.clamp(around, z.center.x - slack, z.center.x + slack);
         const d = Math.max(fitDistance(w * 1.15, aspect()), (z.height * 1.7 / 2) / Math.tan(MathUtils.degToRad(camera.fov / 2)), 1.5);
-        return pose(new Vector3(cx, z.center.y + .05, z.center.z + d), new Vector3(cx, z.center.y, z.center.z - .3));
+        // Shoes: look down onto the shelf a little, so the plank top and the shadows under the soles show.
+        const lift = z.kind === 'shoes' ? d * .2 : .05;
+        return pose(new Vector3(cx, z.center.y + lift, z.center.z + d), new Vector3(cx, z.center.y - (z.kind === 'shoes' ? .05 : 0), z.center.z - .3));
     };
 
     // State + camera motion -------------------------------------------------------------
@@ -793,10 +868,11 @@ export function createShowroom(host: HTMLElement, data: ShowroomData, events: Sh
         const h = (slot.mesh.geometry as PlaneGeometry).parameters.height;
         cards = colorsOf(slot.product).map((color, index) => {
             const mat = productMat(index === slot.colorIndex || !color ? src.map : null);
+            mat.visible = !!mat.map; // a colour whose photo hasn't arrived keeps its place empty (no white card)
             const mesh = new Mesh(slot.mesh.geometry.clone(), mat);
             mesh.visible = false;
             if (color && index !== slot.colorIndex) loadTexture(color.thumb || color.image).then(t => {
-                mat.map = t; mat.needsUpdate = true; invalidate();
+                mat.map = t; mat.visible = true; mat.needsUpdate = true; invalidate();
                 const img = t.image as { width: number; height: number };
                 mesh.geometry.dispose(); mesh.geometry = new PlaneGeometry(h * MathUtils.clamp(img.width / img.height, .4, 2.6), h);
             }).catch(() => undefined);
@@ -923,7 +999,7 @@ export function createShowroom(host: HTMLElement, data: ShowroomData, events: Sh
         if (now < wheelLock) return;
         wheelSum += Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
         if (Math.abs(wheelSum) < 40) return;
-        step(Math.sign(wheelSum)); wheelSum = 0; wheelLock = now + 550;
+        step(Math.sign(wheelSum)); wheelSum = 0; wheelLock = now + 280;
     };
     const onKey = (e: KeyboardEvent) => {
         if (e.key === 'Escape') back();
@@ -1020,15 +1096,16 @@ export function createShowroom(host: HTMLElement, data: ShowroomData, events: Sh
             if (target) {
                 if (!c.ready) { c.slide.copy(s.mesh.position); c.slideScale.copy(s.baseScale); c.ready = true; }
                 const planeH = (c.mesh.geometry as PlaneGeometry).parameters.height;
-                const height = (s.zone.kind === 'shoes' ? .42 : .66) * (1 - ad * .26) * (phone ? .86 : 1);
+                const height = (s.zone.kind === 'shoes' ? .42 : .66) * (1 - ad * .26) * (phone ? .72 : 1);
                 // Side colours stay on screen on narrow (portrait) viewports too.
                 const halfW = Math.tan(MathUtils.degToRad(camera.fov / 2)) * 2 * camera.aspect;
                 const gap = Math.min(s.zone.kind === 'shoes' ? .78 : .72, halfW * .62);
                 goal.copy(camera.position).addScaledVector(fwd, 1.5 + ad * .5).addScaledVector(right, d * flip * gap);
-                goal.y -= .05 + ad * .03 - (phone ? .2 : 0); // phones: sit above the bottom sheet
+                goal.y -= .05 + ad * .03 - (phone ? .07 : 0); // phones: between the hint and the bottom sheet
                 if (c.slide.distanceToSquared(goal) > 1e-8) moving = true;
-                c.slide.lerp(goal, 1 - Math.exp(-dt * 7));
-                c.slideScale.lerp(goalScale.copy(s.baseScale).multiplyScalar(height / planeH), 1 - Math.exp(-dt * 7));
+                const glide = 1 - Math.exp(-dt * (c.car > .95 ? 14 : 7)); // fly out at the old pace, then switch colours quickly
+                c.slide.lerp(goal, glide);
+                c.slideScale.lerp(goalScale.copy(s.baseScale).multiplyScalar(height / planeH), glide);
             }
             const k = ease.outSoft(Math.min(1, c.car));
             c.mesh.position.copy(s.mesh.position).lerp(c.slide, k);
@@ -1072,7 +1149,7 @@ export function createShowroom(host: HTMLElement, data: ShowroomData, events: Sh
     loop();
 
     return {
-        enter, openBooth, focusBooth, backToHall, back, step, closeProduct, pickColor, resize, debug: scene,
+        enter, ready, openBooth, focusBooth, backToHall, back, step, closeProduct, pickColor, resize, debug: scene,
         dispose() {
             cancelAnimationFrame(frame);
             observer.disconnect();

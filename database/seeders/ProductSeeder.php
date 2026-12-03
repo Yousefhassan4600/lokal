@@ -33,8 +33,8 @@ class ProductSeeder extends Seeder
                     $productColor = ProductOption::firstOrCreate(['product_id' => $product->id, 'option_id' => $colorOption->id], ['price' => 0]);
                     $price = $row['price'] + (in_array($size, ['XXL', 'XXXL'], true) ? 20 : 0);
                     $variant = ProductOptionCombination::firstOrCreate(['product_id' => $product->id, 'sku' => $sku . '-' . strtoupper($size) . '-' . strtoupper($color)], ['price' => $price, 'price_after_discount' => $price, 'cost_price' => round($price * 0.55, 2), 'quantity' => 20, 'min_quantity' => 3, 'max_num_in_order' => 5, 'is_active' => true, 'is_available' => true]);
-                    $image = 'products/variants/' . strtolower(strtok($row['code'], '-')) . '/' . strtolower($row['code']) . '/' . $color . '.png';
-                    if (blank($variant->image) && Storage::disk('public')->exists($image)) {
+                    $image = $row['color_images'][$color] ?? 'products/variants/' . strtolower(strtok($row['code'], '-')) . '/' . strtolower($row['code']) . '/' . $color . '.png';
+                    if ((isset($row['color_images'][$color]) || blank($variant->image)) && Storage::disk('public')->exists($image)) {
                         $variant->update(['image' => $image]);
                     }
                     foreach ([$productSize, $productColor] as $productOption) {
@@ -44,7 +44,7 @@ class ProductSeeder extends Seeder
             }
             $firstVariant = ProductOptionCombination::where('product_id', $product->id)
                 ->whereNull('deleted_at')->orderBy('id')->first();
-            if (blank($product->image) && filled($firstVariant?->image)) {
+            if ((isset($row['image']) || blank($product->image)) && filled($firstVariant?->image)) {
                 $product->update(['image' => $firstVariant->image]);
             }
         }

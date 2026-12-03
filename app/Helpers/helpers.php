@@ -71,3 +71,21 @@ function make_showroom_image(string $source, string $target, int $max): bool
 
     return false;
 }
+
+/** Storefront copy: the English or Arabic text for the current page language. */
+if (! function_exists('tr')) {
+    function tr(string $en, string $ar): string
+    {
+        return app()->getLocale() === 'ar' ? $ar : $en;
+    }
+}
+
+/** Storefront price: 1,234 or 1,234.5 (no trailing zeros). */
+if (! function_exists('store_money')) {
+    function store_money(float|int|string|null $value): string
+    {
+        $value = (float) $value;
+
+        return number_format($value, fmod($value, 1.0) == 0.0 ? 0 : 2);
+    }
+}

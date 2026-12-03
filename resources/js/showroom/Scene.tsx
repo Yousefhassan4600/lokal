@@ -1,8 +1,0 @@
-import { Canvas, useFrame } from '@react-three/fiber';
-import { ContactShadows, RoundedBox } from '@react-three/drei';
-import { Vector3 } from 'three';
-const cameras = [new Vector3(6, 3.4, 8), new Vector3(3, 2.5, 5), new Vector3(1, 1.7, 3)];
-const target = new Vector3(0, 1, 0);
-function Camera({view}: {view: number}) { useFrame(({camera}, delta) => { camera.position.lerp(cameras[view], 1-Math.exp(-delta*3)); camera.lookAt(target); }); return null; }
-function Room() { return <><color attach="background" args={['#e9e1d3']}/><ambientLight intensity={1.3}/><directionalLight position={[3,8,4]} intensity={3} castShadow/><mesh rotation={[-Math.PI/2,0,0]} receiveShadow><planeGeometry args={[40,40]}/><meshStandardMaterial color="#d4c7b1" roughness={0.9}/></mesh><mesh position={[0,3,-2]}><boxGeometry args={[10,6,0.2]}/><meshStandardMaterial color="#e4d9c3"/></mesh>{[-1.7,0,1.7].map((x,i)=><group key={x} position={[x,0,-0.3]}><RoundedBox args={[1.25,0.9+i*0.35,1.1]} position={[0,0.45+i*0.175,0]} radius={0.035}><meshStandardMaterial color="#c1ad8c" roughness={0.85}/></RoundedBox><mesh position={[0,1.3+i*0.35,0]} rotation={[0,0.3,0]}><torusGeometry args={[0.32,0.1,20,60]}/><meshStandardMaterial color={['#685b48','#a66d45','#e8dfce'][i]} roughness={0.5}/></mesh></group>)}<ContactShadows position={[0,0.01,0]} opacity={0.3} scale={15} blur={2.5} far={8}/></>; }
-export default function Scene({view}: {view: number}) { return <Canvas shadows camera={{position:[6,3.4,8], fov:42}} dpr={[1,1.5]} fallback={<div className="loading">A WebGL-capable browser is needed for the 3D showroom.</div>}><Camera view={view}/><Room/></Canvas>; }
