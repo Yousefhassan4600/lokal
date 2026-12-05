@@ -18,7 +18,7 @@ class Catalog
             ->with(['categories:id', 'productOptionCombinations' => fn ($query) => $query->storefrontVisible()
                 ->orderBy('id')->with('combinations.productOption.option')])
             ->orderBy('sort')->orderBy('id')
-            ->get(['id', 'name', 'image', 'price', 'price_after_discount', 'is_active', 'is_available', 'quantity_level', 'quantity', 'max_num_in_order', 'deleted_at'])
+            ->get(['id', 'name', 'image', 'front_image', 'side_image', 'price', 'price_after_discount', 'is_active', 'is_available', 'quantity_level', 'quantity', 'max_num_in_order', 'deleted_at'])
             ->flatMap(function ($product) {
                 // One swatch per colour that has its own cut-out image.
                 $colors = $product->productOptionCombinations->map(function ($variant) {
@@ -56,6 +56,9 @@ class Catalog
                     'name' => $product->name,
                     'image' => $product->image ? Storage::disk('public')->url($product->image) : null,
                     'thumb' => showroom_image($product->image),
+                    // Rack photos on their own hanger (tops & pants): front view and side view.
+                    'front' => showroom_image($product->front_image),
+                    'side' => showroom_image($product->side_image),
                     'price' => $sale > 0 ? $sale : $price,
                     'was' => $sale > 0 && $sale < $price ? $price : null,
                     'colors' => $colors,

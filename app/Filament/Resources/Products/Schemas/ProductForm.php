@@ -22,9 +22,6 @@ use Filament\Schemas\Components\Actions;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
-use Filament\Schemas\Components\View;
-use Filament\Schemas\Components\Utilities\Get;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
@@ -35,21 +32,6 @@ class ProductForm
     {
         return $schema
             ->components([
-                FileUpload::make('model_path')->label(__('3D model (GLB)'))->disk('public')->visibility('public')->directory('products/models')->acceptedFileTypes(['model/gltf-binary', 'application/octet-stream'])->maxSize(20480)->live(),
-                TextInput::make('showroom_slot')->label(__('Showroom slot')),
-                View::make('filament.components.product-model-preview')
-                    ->viewData(function (Get $get): array {
-                        $path = $get('model_path');
-                        if (is_array($path)) {
-                            $path = reset($path);
-                        }
-
-                        return ['modelUrl' => is_string($path) && filled($path)
-                            ? Storage::disk('public')->url($path)
-                            : null];
-                    })
-                    ->columnSpanFull(),
-
                 Section::make('')
                     ->label(__('Product Images'))
                     ->components([
@@ -70,6 +52,23 @@ class ProductForm
                             ->multiple()
                             ->panelLayout('grid')
                             ->reorderable(true),
+
+                        // 3D shop racks (tops & pants): the garment on its own hanger, hook top centred at the top edge.
+                        FileUpload::make('front_image')
+                            ->label(__('Rack photo — front'))
+                            ->helperText(__('Transparent PNG, 1024×1024, on its hanger, facing the camera.'))
+                            ->image()
+                            ->disk('public')->visibility('public')
+                            ->directory('products/rack-front')
+                            ->columnSpan(2),
+
+                        FileUpload::make('side_image')
+                            ->label(__('Rack photo — side'))
+                            ->helperText(__('Same garment and hanger turned 90°, side profile to the camera.'))
+                            ->image()
+                            ->disk('public')->visibility('public')
+                            ->directory('products/rack-side')
+                            ->columnSpan(2),
                     ])
                     ->columns(4)
                     ->columnSpanFull(),

@@ -22,6 +22,8 @@ class Product extends Model
         'description',
         'slug',
         'image',
+        'front_image',
+        'side_image',
         'images',
         'brand_id',
         'price',
@@ -41,8 +43,6 @@ class Product extends Model
         'is_home_screen',
         'rating',
         'deleted_by',
-        'model_path',
-        'showroom_slot',
     ];
 
     protected $casts = [

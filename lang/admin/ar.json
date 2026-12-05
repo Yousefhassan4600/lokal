@@ -1,6 +1,5 @@
 {
     "#": "#",
-    "3D model (GLB)": "النموذج ثلاثي الأبعاد (GLB)",
     ":count orders updated successfully": "تم تحديث :count طلب بنجاح",
     ":count products": ":count منتج",
     ":days Days Plan": "خطة :days يوم",
@@ -737,8 +736,6 @@
     "Shipping cost": "تكلفة الشحن",
     "Shipping type": "نوع الشحن",
     "Short Address": "عنوان مختصر",
-    "Showroom GLB": "نموذج صالة العرض (GLB)",
-    "Showroom slot": "موضع العرض",
     "Single choice": "اختيار واحد",
     "Sku": "وحدة حفظ المخزون",
     "Slider": "شريط عرض",

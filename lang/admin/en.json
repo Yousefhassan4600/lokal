@@ -1,6 +1,5 @@
 {
     "#": "#",
-    "3D model (GLB)": "3D model (GLB)",
     ":count orders updated successfully": ":count orders updated successfully",
     ":count products": ":count products",
     ":days Days Plan": ":days Days Plan",
@@ -736,8 +735,6 @@
     "Shipping cost": "Shipping cost",
     "Shipping type": "Shipping type",
     "Short Address": "Short Address",
-    "Showroom GLB": "Showroom GLB",
-    "Showroom slot": "Showroom slot",
     "Single choice": "Single choice",
     "Sku": "Sku",
     "Slider": "Slider",

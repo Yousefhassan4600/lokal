@@ -96,13 +96,14 @@ return new class extends Migration
 
         Schema::create('products', function (Blueprint $table) {
             $table->id();
-            $table->string('model_path')->nullable();
-            $table->string('showroom_slot')->nullable()->unique();
             $table->integer('sort')->default(1);
             $table->text('name')->nullable();
             $table->longText('description')->nullable();
             $table->string('slug')->nullable();
             $table->text('image')->nullable();
+            // 3D shop racks: the garment photographed on its hanger, facing front and turned side-on.
+            $table->string('front_image')->nullable();
+            $table->string('side_image')->nullable();
             $table->text('images')->nullable();
             $table->foreignId('brand_id')->nullable()->constrained('brands')->cascadeOnDelete();
             $table->double('price')->nullable();

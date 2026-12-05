@@ -25,13 +25,14 @@
       "white",
       "navy"
     ],
-    "model": "products/models/white_crew_neck_tshirt.glb",
     "color_images": {
       "black": "products/variants/men/men-top-01/men-cotton-crew-neck-t-shirt-black.png",
       "white": "products/variants/men/men-top-01/men-cotton-crew-neck-t-shirt-white.png",
       "navy": "products/variants/men/men-top-01/men-cotton-crew-neck-t-shirt-navy.png"
     },
-    "image": "products/variants/men/men-top-01/men-cotton-crew-neck-t-shirt-black.png"
+    "image": "products/variants/men/men-top-01/men-cotton-crew-neck-t-shirt-black.png",
+    "front_image": "products/rack-front/men-cotton-crew-neck-t-shirt_black_front.png",
+    "side_image": "products/rack-side/men-cotton-crew-neck-t-shirt_black_side.png"
   },
   {
     "category": "men-top-wear",
@@ -64,7 +65,9 @@
       "beige": "products/variants/men/men-top-02/men-oxford-button-down-shirt-beige.png",
       "white": "products/variants/men/men-top-02/men-oxford-button-down-shirt-white.png"
     },
-    "image": "products/variants/men/men-top-02/men-oxford-button-down-shirt-blue.png"
+    "image": "products/variants/men/men-top-02/men-oxford-button-down-shirt-blue.png",
+    "front_image": "products/rack-front/men-oxford-button-down-shirt_blue_front.png",
+    "side_image": "products/rack-side/men-oxford-button-down-shirt_blue_side.png"
   },
   {
     "category": "men-top-wear",
@@ -97,7 +100,9 @@
       "olive": "products/variants/men/men-top-03/men-zip-up-fleece-hoodie-olive.png",
       "navy": "products/variants/men/men-top-03/men-zip-up-fleece-hoodie-navy.png"
     },
-    "image": "products/variants/men/men-top-03/men-zip-up-fleece-hoodie-grey.png"
+    "image": "products/variants/men/men-top-03/men-zip-up-fleece-hoodie-grey.png",
+    "front_image": "products/rack-front/men-zip-up-fleece-hoodie_grey_front.png",
+    "side_image": "products/rack-side/men-zip-up-fleece-hoodie_grey_side.png"
   },
   {
     "category": "men-top-wear",
@@ -130,7 +135,9 @@
       "pink": "products/variants/men/men-top-04/men-classic-cotton-polo-pink.png",
       "beige": "products/variants/men/men-top-04/men-classic-cotton-polo-beige.png"
     },
-    "image": "products/variants/men/men-top-04/men-classic-cotton-polo-black.png"
+    "image": "products/variants/men/men-top-04/men-classic-cotton-polo-black.png",
+    "front_image": "products/rack-front/men-classic-cotton-polo_black_front.png",
+    "side_image": "products/rack-side/men-classic-cotton-polo_black_side.png"
   },
   {
     "category": "men-pants",
@@ -162,7 +169,9 @@
       "white": "products/variants/men/men-pants-01/men-straight-leg-denim-jeans-white.png",
       "navy": "products/variants/men/men-pants-01/men-straight-leg-denim-jeans-navy.png"
     },
-    "image": "products/variants/men/men-pants-01/men-straight-leg-denim-jeans-black.png"
+    "image": "products/variants/men/men-pants-01/men-straight-leg-denim-jeans-black.png",
+    "front_image": "products/rack-front/men-straight-leg-denim-jeans_black_front.png",
+    "side_image": "products/rack-side/men-straight-leg-denim-jeans_black_side.png"
   },
   {
     "category": "men-pants",
@@ -194,7 +203,9 @@
       "beige": "products/variants/men/men-pants-02/men-slim-fit-cotton-chinos-beige.png",
       "white": "products/variants/men/men-pants-02/men-slim-fit-cotton-chinos-white.png"
     },
-    "image": "products/variants/men/men-pants-02/men-slim-fit-cotton-chinos-blue.png"
+    "image": "products/variants/men/men-pants-02/men-slim-fit-cotton-chinos-blue.png",
+    "front_image": "products/rack-front/men-slim-fit-cotton-chinos_blue_front.png",
+    "side_image": "products/rack-side/men-slim-fit-cotton-chinos_blue_side.png"
   },
   {
     "category": "men-pants",
@@ -226,7 +237,9 @@
       "olive": "products/variants/men/men-pants-03/men-everyday-fleece-joggers-olive.png",
       "navy": "products/variants/men/men-pants-03/men-everyday-fleece-joggers-navy.png"
     },
-    "image": "products/variants/men/men-pants-03/men-everyday-fleece-joggers-grey.png"
+    "image": "products/variants/men/men-pants-03/men-everyday-fleece-joggers-grey.png",
+    "front_image": "products/rack-front/men-everyday-fleece-joggers_grey_front.png",
+    "side_image": "products/rack-side/men-everyday-fleece-joggers_grey_side.png"
   },
   {
     "category": "men-pants",
@@ -258,7 +271,9 @@
       "pink": "products/variants/men/men-pants-04/men-utility-cargo-trousers-pink.png",
       "beige": "products/variants/men/men-pants-04/men-utility-cargo-trousers-beige.png"
     },
-    "image": "products/variants/men/men-pants-04/men-utility-cargo-trousers-black.png"
+    "image": "products/variants/men/men-pants-04/men-utility-cargo-trousers-black.png",
+    "front_image": "products/rack-front/men-utility-cargo-trousers_black_front.png",
+    "side_image": "products/rack-side/men-utility-cargo-trousers_black_side.png"
   },
   {
     "category": "men-shoes",
@@ -419,7 +434,9 @@
       "white": "products/variants/woman/woman-top-01/woman-ribbed-cotton-t-shirt-white.png",
       "navy": "products/variants/woman/woman-top-01/woman-ribbed-cotton-t-shirt-navy.png"
     },
-    "image": "products/variants/woman/woman-top-01/woman-ribbed-cotton-t-shirt-black.png"
+    "image": "products/variants/woman/woman-top-01/woman-ribbed-cotton-t-shirt-black.png",
+    "front_image": "products/rack-front/woman-ribbed-cotton-t-shirt_black_front.png",
+    "side_image": "products/rack-side/woman-ribbed-cotton-t-shirt_black_side.png"
   },
   {
     "category": "woman-top-wear",
@@ -452,7 +469,9 @@
       "beige": "products/variants/woman/woman-top-02/woman-linen-blend-button-blouse-beige.png",
       "white": "products/variants/woman/woman-top-02/woman-linen-blend-button-blouse-white.png"
     },
-    "image": "products/variants/woman/woman-top-02/woman-linen-blend-button-blouse-blue.png"
+    "image": "products/variants/woman/woman-top-02/woman-linen-blend-button-blouse-blue.png",
+    "front_image": "products/rack-front/woman-linen-blend-button-blouse_blue_front.png",
+    "side_image": "products/rack-side/woman-linen-blend-button-blouse_blue_side.png"
   },
   {
     "category": "woman-top-wear",
@@ -485,7 +504,9 @@
       "olive": "products/variants/woman/woman-top-03/woman-relaxed-knit-cardigan-olive.png",
       "navy": "products/variants/woman/woman-top-03/woman-relaxed-knit-cardigan-navy.png"
     },
-    "image": "products/variants/woman/woman-top-03/woman-relaxed-knit-cardigan-grey.png"
+    "image": "products/variants/woman/woman-top-03/woman-relaxed-knit-cardigan-grey.png",
+    "front_image": "products/rack-front/woman-relaxed-knit-cardigan_grey_front.png",
+    "side_image": "products/rack-side/woman-relaxed-knit-cardigan_grey_side.png"
   },
   {
     "category": "woman-top-wear",
@@ -518,7 +539,9 @@
       "pink": "products/variants/woman/woman-top-04/woman-cotton-crew-neck-sweatshirt-pink.png",
       "beige": "products/variants/woman/woman-top-04/woman-cotton-crew-neck-sweatshirt-beige.png"
     },
-    "image": "products/variants/woman/woman-top-04/woman-cotton-crew-neck-sweatshirt-black.png"
+    "image": "products/variants/woman/woman-top-04/woman-cotton-crew-neck-sweatshirt-black.png",
+    "front_image": "products/rack-front/woman-cotton-crew-neck-sweatshirt_black_front.png",
+    "side_image": "products/rack-side/woman-cotton-crew-neck-sweatshirt_black_side.png"
   },
   {
     "category": "woman-pants",
@@ -550,7 +573,9 @@
       "white": "products/variants/woman/woman-pants-01/woman-high-waist-straight-jeans-white.png",
       "navy": "products/variants/woman/woman-pants-01/woman-high-waist-straight-jeans-navy.png"
     },
-    "image": "products/variants/woman/woman-pants-01/woman-high-waist-straight-jeans-black.png"
+    "image": "products/variants/woman/woman-pants-01/woman-high-waist-straight-jeans-black.png",
+    "front_image": "products/rack-front/woman-high-waist-straight-jeans_black_front.png",
+    "side_image": "products/rack-side/woman-high-waist-straight-jeans_black_side.png"
   },
   {
     "category": "woman-pants",
@@ -582,7 +607,9 @@
       "beige": "products/variants/woman/woman-pants-02/woman-wide-leg-linen-trousers-beige.png",
       "white": "products/variants/woman/woman-pants-02/woman-wide-leg-linen-trousers-white.png"
     },
-    "image": "products/variants/woman/woman-pants-02/woman-wide-leg-linen-trousers-blue.png"
+    "image": "products/variants/woman/woman-pants-02/woman-wide-leg-linen-trousers-blue.png",
+    "front_image": "products/rack-front/woman-wide-leg-linen-trousers_blue_front.png",
+    "side_image": "products/rack-side/woman-wide-leg-linen-trousers_blue_side.png"
   },
   {
     "category": "woman-pants",
@@ -614,7 +641,9 @@
       "olive": "products/variants/woman/woman-pants-03/woman-tailored-straight-leg-pants-olive.png",
       "navy": "products/variants/woman/woman-pants-03/woman-tailored-straight-leg-pants-navy.png"
     },
-    "image": "products/variants/woman/woman-pants-03/woman-tailored-straight-leg-pants-grey.png"
+    "image": "products/variants/woman/woman-pants-03/woman-tailored-straight-leg-pants-grey.png",
+    "front_image": "products/rack-front/woman-tailored-straight-leg-pants_grey_front.png",
+    "side_image": "products/rack-side/woman-tailored-straight-leg-pants_grey_side.png"
   },
   {
     "category": "woman-pants",
@@ -646,7 +675,9 @@
       "pink": "products/variants/woman/woman-pants-04/woman-soft-cotton-joggers-pink.png",
       "beige": "products/variants/woman/woman-pants-04/woman-soft-cotton-joggers-beige.png"
     },
-    "image": "products/variants/woman/woman-pants-04/woman-soft-cotton-joggers-black.png"
+    "image": "products/variants/woman/woman-pants-04/woman-soft-cotton-joggers-black.png",
+    "front_image": "products/rack-front/woman-soft-cotton-joggers_black_front.png",
+    "side_image": "products/rack-side/woman-soft-cotton-joggers_black_side.png"
   },
   {
     "category": "woman-shoes",
@@ -800,7 +831,9 @@
       "white": "products/variants/kids/kids-top-01/kids-adventure-graphic-t-shirt-white.png",
       "navy": "products/variants/kids/kids-top-01/kids-adventure-graphic-t-shirt-navy.png"
     },
-    "image": "products/variants/kids/kids-top-01/kids-adventure-graphic-t-shirt-black.png"
+    "image": "products/variants/kids/kids-top-01/kids-adventure-graphic-t-shirt-black.png",
+    "front_image": "products/rack-front/kids-adventure-graphic-t-shirt_black_front.png",
+    "side_image": "products/rack-side/kids-adventure-graphic-t-shirt_black_side.png"
   },
   {
     "category": "kids-top-wear",
@@ -830,7 +863,9 @@
       "beige": "products/variants/kids/kids-top-02/kids-striped-long-sleeve-top-beige.png",
       "white": "products/variants/kids/kids-top-02/kids-striped-long-sleeve-top-white.png"
     },
-    "image": "products/variants/kids/kids-top-02/kids-striped-long-sleeve-top-blue.png"
+    "image": "products/variants/kids/kids-top-02/kids-striped-long-sleeve-top-blue.png",
+    "front_image": "products/rack-front/kids-striped-long-sleeve-top_blue_front.png",
+    "side_image": "products/rack-side/kids-striped-long-sleeve-top_blue_side.png"
   },
   {
     "category": "kids-top-wear",
@@ -860,7 +895,9 @@
       "olive": "products/variants/kids/kids-top-03/kids-cozy-fleece-pullover-hoodie-olive.png",
       "navy": "products/variants/kids/kids-top-03/kids-cozy-fleece-pullover-hoodie-navy.png"
     },
-    "image": "products/variants/kids/kids-top-03/kids-cozy-fleece-pullover-hoodie-grey.png"
+    "image": "products/variants/kids/kids-top-03/kids-cozy-fleece-pullover-hoodie-grey.png",
+    "front_image": "products/rack-front/kids-cozy-fleece-pullover-hoodie_grey_front.png",
+    "side_image": "products/rack-side/kids-cozy-fleece-pullover-hoodie_grey_side.png"
   },
   {
     "category": "kids-top-wear",
@@ -890,7 +927,9 @@
       "pink": "products/variants/kids/kids-top-04/kids-cotton-pique-polo-pink.png",
       "beige": "products/variants/kids/kids-top-04/kids-cotton-pique-polo-beige.png"
     },
-    "image": "products/variants/kids/kids-top-04/kids-cotton-pique-polo-black.png"
+    "image": "products/variants/kids/kids-top-04/kids-cotton-pique-polo-black.png",
+    "front_image": "products/rack-front/kids-cotton-pique-polo_black_front.png",
+    "side_image": "products/rack-side/kids-cotton-pique-polo_black_side.png"
   },
   {
     "category": "kids-pants",
@@ -920,7 +959,9 @@
       "white": "products/variants/kids/kids-pants-01/kids-pull-on-cotton-joggers-white.png",
       "navy": "products/variants/kids/kids-pants-01/kids-pull-on-cotton-joggers-navy.png"
     },
-    "image": "products/variants/kids/kids-pants-01/kids-pull-on-cotton-joggers-black.png"
+    "image": "products/variants/kids/kids-pants-01/kids-pull-on-cotton-joggers-black.png",
+    "front_image": "products/rack-front/kids-pull-on-cotton-joggers_black_front.png",
+    "side_image": "products/rack-side/kids-pull-on-cotton-joggers_black_side.png"
   },
   {
     "category": "kids-pants",
@@ -950,7 +991,9 @@
       "beige": "products/variants/kids/kids-pants-02/kids-stretch-denim-jeans-beige.png",
       "white": "products/variants/kids/kids-pants-02/kids-stretch-denim-jeans-white.png"
     },
-    "image": "products/variants/kids/kids-pants-02/kids-stretch-denim-jeans-blue.png"
+    "image": "products/variants/kids/kids-pants-02/kids-stretch-denim-jeans-blue.png",
+    "front_image": "products/rack-front/kids-stretch-denim-jeans_blue_front.png",
+    "side_image": "products/rack-side/kids-stretch-denim-jeans_blue_side.png"
   },
   {
     "category": "kids-pants",
@@ -980,7 +1023,9 @@
       "olive": "products/variants/kids/kids-pants-03/kids-adventure-cargo-pants-olive.png",
       "navy": "products/variants/kids/kids-pants-03/kids-adventure-cargo-pants-navy.png"
     },
-    "image": "products/variants/kids/kids-pants-03/kids-adventure-cargo-pants-grey.png"
+    "image": "products/variants/kids/kids-pants-03/kids-adventure-cargo-pants-grey.png",
+    "front_image": "products/rack-front/kids-adventure-cargo-pants_grey_front.png",
+    "side_image": "products/rack-side/kids-adventure-cargo-pants_grey_side.png"
   },
   {
     "category": "kids-pants",
@@ -1010,7 +1055,9 @@
       "pink": "products/variants/kids/kids-pants-04/kids-soft-cotton-chinos-pink.png",
       "beige": "products/variants/kids/kids-pants-04/kids-soft-cotton-chinos-beige.png"
     },
-    "image": "products/variants/kids/kids-pants-04/kids-soft-cotton-chinos-black.png"
+    "image": "products/variants/kids/kids-pants-04/kids-soft-cotton-chinos-black.png",
+    "front_image": "products/rack-front/kids-soft-cotton-chinos_black_front.png",
+    "side_image": "products/rack-side/kids-soft-cotton-chinos_black_side.png"
   },
   {
     "category": "kids-shoes",

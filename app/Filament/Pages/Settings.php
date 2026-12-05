@@ -59,7 +59,6 @@ class Settings extends BasePage
                 TextInput::make('email')->label(__('Contact email'))->email()->maxLength(255),
                 TextInput::make('tax_rate')->label(__('Tax Rate'))->numeric()->minValue(0)->maxValue(100)->required()->default(14)->suffix('%')->helperText(__('Prices include tax; tax is not added to the total.')),
                 TextInput::make('delivery_cost')->label(__('Delivery Cost'))->numeric()->minValue(0)->required()->default(50)->suffix(store_currency_label()),
-                FileUpload::make('showroom_model')->label(__('Showroom GLB'))->disk('public')->visibility('public')->directory('showroom')->acceptedFileTypes(['model/gltf-binary', 'application/octet-stream'])->maxSize(51200),
             ])->columns(2)->columnSpanFull(),
         ])->statePath('data');
     }

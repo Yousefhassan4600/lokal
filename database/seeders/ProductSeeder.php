@@ -21,8 +21,15 @@ class ProductSeeder extends Seeder
             $category = Category::where('slug', $row['category'])->firstOrFail();
             $sku = 'LOK-' . $row['code'];
             $product = Product::firstOrCreate(['slug' => Str::slug($sku)], ['name' => $row['name'], 'description' => $row['description'], 'sku' => $sku, 'sort' => $sort + 1, 'price' => $row['price'], 'price_after_discount' => $row['price'], 'cost_price' => round($row['price'] * 0.55, 2), 'quantity_level' => 'options', 'quantity' => null, 'min_quantity' => 3, 'max_num_in_order' => 5, 'is_active' => true, 'is_available' => true, 'is_home_screen' => true]);
-            if (array_key_exists('model', $row)) {
-                $product->update(['model_path' => $row['model']]);
+            $rackImages = [];
+            foreach (['front_image', 'side_image'] as $field) {
+                if (array_key_exists($field, $row)
+                    && ($row[$field] === null || Storage::disk('public')->exists($row[$field]))) {
+                    $rackImages[$field] = $row[$field];
+                }
+            }
+            if ($rackImages !== []) {
+                $product->update($rackImages);
             }
             $product->categories()->syncWithoutDetaching([$category->id]);
             foreach ($row['sizes'] as $size) {

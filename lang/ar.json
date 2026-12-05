@@ -11,11 +11,6 @@
     "Thank you for your review.": "شكرًا لتقييمك.",
     "This order cannot be rated again.": "لا يمكن تقييم هذا الطلب مرة أخرى.",
     "Tell us about your experience": "أخبرنا عن تجربتك",
-    "3D preview": "معاينة ثلاثية الأبعاد",
-    "Drag to rotate. Scroll or pinch to zoom.": "اسحب للتدوير. مرّر أو استخدم إصبعين للتكبير.",
-    "Save the product after uploading a GLB to preview it.": "احفظ المنتج بعد رفع ملف GLB لمعاينته.",
-    "Loading 3D model...": "جارٍ تحميل النموذج ثلاثي الأبعاد...",
-    "Unable to load the 3D model.": "تعذر تحميل النموذج ثلاثي الأبعاد.",
     "Enter a valid phone number.": "أدخل رقم هاتف صحيح.",
     "This number can’t sign in. Please contact the store.": "لا يمكن لهذا الرقم تسجيل الدخول. تواصل مع المتجر.",
     "No account uses this number yet — create one.": "لا يوجد حساب بهذا الرقم بعد — أنشئ حساباً.",
@@ -47,5 +42,9 @@
     "Unavailable item": "منتج غير متاح",
     "Building": "عمارة",
     "Floor": "دور",
-    "Apt": "شقة"
+    "Apt": "شقة",
+    "Rack photo — front": "صورة العلّاقة — أمامية",
+    "Rack photo — side": "صورة العلّاقة — جانبية",
+    "Transparent PNG, 1024×1024, on its hanger, facing the camera.": "صورة PNG بخلفية شفافة 1024×1024، القطعة على علّاقتها ومواجهة للكاميرا.",
+    "Same garment and hanger turned 90°, side profile to the camera.": "نفس القطعة والعلّاقة مُدارة 90° لتظهر من الجانب."
 }
